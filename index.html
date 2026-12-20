@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى رغد | 100 رسالة من القلب</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Amiri للغزل والشعر، Tajawal للواجهات والأزرار -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* تعريف المتغيرات اللونية للسمات الرومنسية الثلاث */
+        :root {
+            --bg-gradient: radial-gradient(circle at 50% 20%, #3a0d1c 0%, #1a0612 50%, #090208 100%);
+            --accent-color: #f4a8b8;
+            --accent-glow: rgba(244, 168, 184, 0.35);
+            --gold-border: rgba(235, 195, 178, 0.35);
+            --glass-bg: rgba(25, 8, 18, 0.55);
+            --btn-gradient: linear-gradient(135deg, #8b1e3f 0%, #4d0d24 100%);
+            --btn-hover: linear-gradient(135deg, #a6264c 0%, #63112f 100%);
+            --petal-color: rgba(226, 114, 138, 0.55);
+        }
+
+        body.theme-velvet-rose {
+            --bg-gradient: radial-gradient(circle at 50% 20%, #5c1933 0%, #2b0b1a 55%, #12030b 100%);
+            --accent-color: #ffc2d1;
+            --accent-glow: rgba(255, 194, 209, 0.45);
+            --gold-border: rgba(255, 205, 218, 0.4);
+            --glass-bg: rgba(45, 12, 26, 0.5);
+            --btn-gradient: linear-gradient(135deg, #c93b6b 0%, #7d193d 100%);
+            --btn-hover: linear-gradient(135deg, #e0487b 0%, #99204b 100%);
+            --petal-color: rgba(255, 170, 195, 0.6);
+        }
+
+        body.theme-warm-gold {
+            --bg-gradient: radial-gradient(circle at 50% 20%, #3d2817 0%, #1c100a 55%, #0a0503 100%);
+            --accent-color: #f3d5a5;
+            --accent-glow: rgba(243, 213, 165, 0.38);
+            --gold-border: rgba(243, 213, 165, 0.42);
+            --glass-bg: rgba(30, 18, 10, 0.58);
+            --btn-gradient: linear-gradient(135deg, #a67c37 0%, #5c3f14 100%);
+            --btn-hover: linear-gradient(135deg, #bf9043 0%, #75511b 100%);
+            --petal-color: rgba(243, 205, 140, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-gradient);
+            color: #fdf2f4;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 1.2s ease;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* خلفية الكانفاس للنجوم وبتلات الورد */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* البطاقة الزجاجية الفاخرة */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--gold-border);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.65),
+                0 0 40px var(--accent-glow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: border-color 0.8s ease, box-shadow 0.8s ease, background 0.8s ease;
+        }
+
+        /* توهج ونبض اسم رغد */
+        .name-glow {
+            color: var(--accent-color);
+            text-shadow: 0 0 18px var(--accent-glow), 0 0 36px rgba(255, 255, 255, 0.15);
+            transition: color 0.8s ease, text-shadow 0.8s ease;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.18); opacity: 1; }
+        }
+
+        .heart-pulse {
+            animation: softPulse 1.8s ease-in-out infinite;
+            color: var(--accent-color);
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        /* الزر الرئيسي */
+        .btn-romantic {
+            background: var(--btn-gradient);
+            border: 1px solid var(--gold-border);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 18px var(--accent-glow);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-romantic:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 26px var(--accent-glow);
+        }
+
+        .btn-romantic:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* الأزرار الثانوية */
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            transition: all 0.25s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--gold-border);
+            color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .btn-glass.active-auto {
+            background: rgba(244, 168, 184, 0.2);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* حركات انتقال العبارات */
+        .quote-text {
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .quote-exit {
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+        }
+
+        .quote-enter {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* شرارات القلوب المتطايرة عند الضغط */
+        .spark-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 16px;
+            will-change: transform, opacity;
+            animation: sparkFly var(--duration, 1s) ease-out forwards;
+        }
+
+        @keyframes sparkFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(var(--scale, 1.2)) rotate(var(--rot, 45deg));
+            }
+        }
+
+        /* شريط التقدم الناعم للتبديل التلقائي */
+        .progress-track {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, transparent, var(--accent-color));
+            transition: width 0.1s linear;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center px-4 py-8 sm:py-12 relative">
+
+    <!-- كانفاس الخلفية الساحرة -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- إشعار تم النسخ (Toast) -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full glass-card text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4">
+        <i class="fa-solid fa-heart text-pink-300"></i>
+        <span>تم نسخ العبارة لقلبكِ يا رغد</span>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center">
+        
+        <!-- شريط علوي أنيق للتحكم بنغمة الإضاءة -->
+        <div class="w-full flex items-center justify-between mb-6 px-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-white/70">
+                <i class="fa-solid fa-sparkles text-[var(--accent-color)]"></i>
+                <span>إهداء خاص من القلب</span>
+            </div>
+            <button id="theme-btn" class="btn-glass px-3.5 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-2 text-white/90" title="تغيير الإضاءة الرومنسية">
+                <i class="fa-solid fa-palette text-[var(--accent-color)]"></i>
+                <span id="theme-label">ليل عنابي</span>
+            </button>
+        </div>
+
+        <!-- البطاقة الزجاجية المركزية -->
+        <section class="glass-card w-full rounded-[2rem] p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+            
+            <!-- زخرفة ضوئية داخلية خافتة -->
+            <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: var(--accent-color);"></div>
+            <div class="absolute -bottom-24 -left-24 w-56 h-56 rounded-full opacity-15 blur-3xl pointer-events-none" style="background: var(--accent-color);"></div>
+
+            <!-- اسم الحبيبة رغد مع القلب النابض -->
+            <div class="relative z-10 flex flex-col items-center mb-6 sm:mb-8">
+                <div class="flex items-center justify-center gap-3 mb-1">
+                    <span class="h-[1px] w-8 sm:w-14 bg-gradient-to-l from-[var(--accent-color)] to-transparent opacity-60"></span>
+                    <i class="fa-solid fa-heart heart-pulse text-lg sm:text-xl"></i>
+                    <span class="h-[1px] w-8 sm:w-14 bg-gradient-to-r from-[var(--accent-color)] to-transparent opacity-60"></span>
+                </div>
+                <h1 class="font-amiri text-5xl sm:text-6xl font-bold name-glow tracking-wide py-1">
+                    رغـد
+                </h1>
+                <p class="text-xs sm:text-sm text-white/60 tracking-widest mt-1">
+                    حيث يبدأ الهدوء وتنتهي كل المسافات
+                </p>
+            </div>
+
+            <!-- مساحة عرض العبارة الغزلية -->
+            <div class="relative z-10 min-h-[160px] sm:min-h-[180px] flex flex-col items-center justify-center my-4 sm:my-6 px-2">
+                <i class="fa-solid fa-quote-right text-2xl sm:text-3xl opacity-20 mb-3" style="color: var(--accent-color);"></i>
+                <p id="quote-display" class="quote-text quote-enter font-amiri text-2xl sm:text-3xl md:text-[2.1rem] leading-[1.7] sm:leading-[1.8] text-white/95 font-normal">
+                    <!-- يتم حقن العبارة هنا عبر JavaScript -->
+                </p>
+                <i class="fa-solid fa-quote-left text-2xl sm:text-3xl opacity-20 mt-3" style="color: var(--accent-color);"></i>
+            </div>
+
+            <!-- العداد ومؤشر التبديل التلقائي -->
+            <div class="relative z-10 flex flex-col items-center gap-2 mb-7">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-white/80">
+                    <span>رسالة رقم</span>
+                    <span id="quote-counter" class="font-bold text-[var(--accent-color)]">1 / 100</span>
+                </div>
+                <div id="auto-progress-container" class="w-36 h-1 rounded-full progress-track overflow-hidden opacity-0 transition-opacity duration-300">
+                    <div id="auto-progress-bar" class="h-full w-0 progress-fill rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- الزر الرئيسي التفاعلي -->
+            <div class="relative z-10 flex justify-center mb-6">
+                <button id="next-btn" class="btn-romantic w-full sm:w-auto px-8 sm:px-12 py-4 rounded-full text-base sm:text-lg font-medium text-white flex items-center justify-center gap-3 cursor-pointer">
+                    <span>اقرئي رسالتي التالية</span>
+                    <i class="fa-solid fa-wand-magic-sparkles text-[var(--accent-color)]"></i>
+                </button>
+            </div>
+
+            <!-- أزرار التحكم الثانوية (السابق، عشوائي، نسخ، تبديل تلقائي) -->
+            <div class="relative z-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-2 border-t border-white/10">
+                <button id="prev-btn" class="btn-glass px-4 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5" title="الرسالة السابقة">
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span class="hidden sm:inline">السابقة</span>
+                </button>
+
+                <button id="random-btn" class="btn-glass px-4 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5" title="رسالة عشوائية">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <span>عشوائي</span>
+                </button>
+
+                <button id="copy-btn" class="btn-glass px-4 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5" title="نسخ العبارة الحالية">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ</span>
+                </button>
+
+                <button id="auto-btn" class="btn-glass px-4 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5" title="تشغيل/إيقاف التبديل التلقائي">
+                    <i id="auto-icon" class="fa-solid fa-play"></i>
+                    <span id="auto-label">تلقائي</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- تذييل لطيف -->
+        <footer class="mt-8 text-center text-xs text-white/45 font-light">
+            كُتبت كل كلمة هنا لتخبركِ بأنكِ الأجمل دائماً يا رغد &hearts;
+        </footer>
+    </main>
+
+    <script>
+        /* =========================================================
+           1. مصفوفة الـ 100 عبارة غزلية فريدة ومخصصة لـ «رغد»
+           ========================================================= */
+        const loveQuotes = [
+            "يا رغد، كأنكِ صيغةٌ أخرى للطافة حين يقرر هذا العالم أن يبتسم أخيراً لقلبي.",
+            "اسمكِ وحده يا رغد يبدو كأنه استراحةٌ دافئة من كل تعبٍ مرّ بروحي.",
+            "لو كان للهدوء صوتٌ يا رغد، لما اختلف أبداً عن وقع ضحكتكِ في مسمعي.",
+            "أحبكِ يا رغد لا لأنكِ الأجمل فحسب، بل لأنكِ الطريقة الوحيدة التي أفهم بها معنى الأمان.",
+            "كلما مرّ طيفكِ بخاطري يا رغد، ترتّب قلبي من تلقاء نفسه كأنه يستعد لعيدٍ جديد.",
+            "رغد، أنتِ ليست مجرد شخصٍ أحبه، أنتِ الجهة التي يميل إليها قلبي كلما ضاع الاتجاه.",
+            "ما بين عيونكِ وقلبي يا رغد، هناك لغةٌ سرية لا تفهمها إلا النجوم الساهرة.",
+            "يا رغد، وجهكِ هو الدليل الوحيد الذي يجعلني أؤمن أن الجمال خُلق ليُرى بالقلب قبل العين.",
+            "أخبريني يا رغد، كيف استطعتِ أن تجمعي كل هذا الرقي والدفء في اسمٍ من ثلاثة أحرف؟",
+            "حين تبتسمين يا رغد، أشعر وكأنني أستردّ كل اللحظات الجميلة التي فاتتني قبلكِ.",
+            "يا رغد، وجودكِ بجانبي يشبه فنجان قهوةٍ دافئ في ليلة شتاءٍ باردة، لا يُملّ ولا يُستبدل.",
+            "لأنكِ رغد، صار للصباح طعمٌ آخر، وللمساء حكايةٌ لا تنتهي إلا على همس اسمكِ.",
+            "في قاموسي يا رغد، لم تعد السعادة كلمةً مبهمة؛ صارت تعني بكل بساطة أن أراكِ بخير.",
+            "كل القصائد التي كُتبت في الحب يا رغد، كانت مجرد محاولاتٍ أولى لوصف لحظةٍ من حضوركِ.",
+            "أحب فيكِ يا رغد تلك التفاصيل الصغيرة التي لا ينتبه لها أحد، بينما أعيش أنا عليها عمراً كاملاً.",
+            "يا رغد، أنتِ الأغنية الهادئة التي أعود إليها كلما صار ضجيج الحياة أعلى من احتمالي.",
+            "لو أُعطيت ألف قلبٍ يا رغد، لاخترتُ أن ينبض جميعها باسمكِ وفي سبيل ابتسامتكِ.",
+            "هناك وجوهٌ نراها فننسى، ووجهكِ يا رغد يُرى مرةً واحدة فيستقر في الذاكرة إلى الأبد.",
+            "يا رغد، كأن الله وضع في روحكِ شيئاً من غيمات الصباح، رقيقاً ونقياً ومريحاً للنظر.",
+            "عندما أتحدث عنكِ يا رغد، ألاحظ أن نبرتي تتغير، وكأن قلبي هو الذي يتولى الكلام بدلاً مني.",
+            "أنتِ يا رغد الاستثناء الوحيد الذي هزم كل قواعدي، وفتح لي باباً لم أعرف أنه موجود.",
+            "يا رغد، في حضوركِ تذوب كل المسافات، ويصبح الصمت معكِ أجمل من ألف حديث.",
+            "أشكر الحياة يا رغد لأنها أهدتني قلبكِ، فبفضله عرفت كيف تكون الطمأنينة الحقيقية.",
+            "كل نجمةٍ في هذه السماء الليلة يا رغد، تشبه لمعة عينيكِ حين تضحكين من قلبكِ.",
+            "يا رغد، أنتِ القصيدة التي لم أستطع إنهاءها، لأن كل يومٍ معكِ يضيف إليها بيتاً أجمل.",
+            "لو كان بإمكاني أن أهديكِ شيئاً يا رغد، لأهديتكِ عينَيّ لترَي كم تبدين مذهلةً في نظري.",
+            "رغد، حضوركِ يمحو الخوف من صدري، ويعيد ترتيب فوضى أيامي بلمسةٍ واحدة غير مرئية.",
+            "أحبكِ يا رغد حباً هادئاً وعميقاً، كجذور شجرةٍ قديمة لا تهزّها رياح الوقت.",
+            "يا رغد، أنتِ المكان الذي أعود إليه حين يتعبني التظاهر بالقوة أمام العالم.",
+            "كلما ناديتكِ يا رغد، شعرت أنني أنادي على كل ما هو جميل وصادق في هذا الكون.",
+            "في عينيكِ يا رغد، أرى مستقبلاً يشبهني، ويشبه كل الأمنيات التي خبأتها طويلاً.",
+            "يا رغد، حتى لو عشتُ عمراً مضاعفاً، فلن أكتفي من تأمل تفاصيلكِ التي لا تشيخ.",
+            "أنتِ يا رغد اللحن الذي يعزف على أوتار قلبي دون أن يلمسها أحد سواكِ.",
+            "يا رغد، أنتِ لستِ جزءاً من يومي فحسب، أنتِ السبب الذي يجعل اليوم يستحق أن يُعاش.",
+            "عندما أرى اسمكِ يضيء شاشتي يا رغد، يضيء معه شيءٌ عميقٌ في صدري.",
+            "يا رغد، لو كانت الأماني تُقطف كالورد، لجمعتُ لكِ بستاناً كاملاً ووضعته بين يديكِ.",
+            "أحبكِ يا رغد بكل ما فيكِ، بقوتكِ ولطافتكِ، بهدوئكِ وعفويتكِ، لأنكِ حقيقيةٌ تماماً.",
+            "يا رغد، أحياناً أشعر أن الكلمات أضيق من أن تحمل ما أشعر به تجاهكِ في لحظة صمت.",
+            "في كل مرةٍ أظن فيها أنني وصلتُ إلى ذروة حبي لكِ يا رغد، يفاجئني قلبي بمساحةٍ جديدة.",
+            "رغد، أنتِ الدفء الذي يغنيني عن شمس الشتاء، والنسيم الذي يبرد ليالي الصيف.",
+            "لو كان لي أن أختار من أكون في حياتكِ يا رغد، لاخترتُ أن أكون سبب ابتسامتكِ الدائمة.",
+            "يا رغد، كأنكِ خُلقتِ من ضوءٍ هادئ، لا يؤذي العين بل يداويها كلما أرهقها السهر.",
+            "أنتِ يا رغد الحكاية التي أريد أن أقرأها كل ليلة، دون أن أصل أبداً إلى صفحتها الأخيرة.",
+            "يا رغد، صوتكِ يحمل في طياته سحراً خاصاً يجعل قلبي يهدأ فوراً مهما كان مضطرباً.",
+            "أغار عليكِ يا رغد حتى من النسيم الذي يلامس شعركِ، ومن الكلمات التي تقرئينها لغيري.",
+            "يا رغد، معكِ فقط اكتشفتُ أن الحب ليس ضجيجاً وعواصف، بل سكينةٌ عميقةٌ تشبهكِ.",
+            "كل الطرق التي مشيتها في حياتي يا رغد، كانت في حقيقتها تمهيداً جميلاً للوصول إليكِ.",
+            "يا رغد، أنتِ الزهرة الوحيدة التي لا تذبل في حديقة قلبي مهما تعاقبت الفصول.",
+            "حين أقول لكِ «أحبكِ» يا رغد، فأنا أقصد أنني أجد نفسي كلما اقتربتُ منكِ.",
+            "يا رغد، عيناكِ هما الميناء الذي ترسو فيه كل سفني المتعبة من إبحار الأيام.",
+            "أنتِ يا رغد المعجزة الهادئة التي حدثت لي حين لم أكن أتوقع حدوث أي شيء جميل.",
+            "يا رغد، لو كتبتُ اسمكِ على كل نجمةٍ في السماء، لبدت الليالي أكثر إشراقاً ودفئاً.",
+            "أحب فيكِ يا رغد نقاء روحكِ الذي يتجلى في كلماتكِ، وفي نظراتكِ، وفي كل ما تفعلين.",
+            "يا رغد، وجودكِ هو الإجابة الصحيحة عن كل الأسئلة التي كنتُ أطرحها على الحياة.",
+            "كلما شعرتُ بالضيق يا رغد، يكفي أن أتذكر أنكِ موجودةٌ في هذا العالم ليعود لي الأمل.",
+            "يا رغد، أنتِ كالمطر الأول في صحراء القلب، تأتين فجأة فتخضرّ بكِ كل الزوايا.",
+            "أحبكِ يا رغد لأنكِ تمنحينني حرية أن أكون على طبيعتي دون أي خوفٍ أو تكلّف.",
+            "يا رغد، في ملامحكِ شيءٌ من الطفولة البريئة، وشيءٌ من الحكمة التي تأسر الروح.",
+            "لو سألني أحدٌ عن أجمل ما رأيتُ في حياتي، لذكرتُ ضحكتكِ يا رغد قبل كل شيء.",
+            "يا رغد، أنتِ الوعد الذي قطعته السماء لقلبي بأن الأيام القادمة ستكون أرحم وأجمل.",
+            "أشعر بالفخر يا رغد لأنني أحببتُ إنسانةً بهذه الرقة وهذا الجمال الداخلي الفريد.",
+            "يا رغد، كل رسالةٍ أكتبها لكِ هي قطعةٌ صغيرةٌ من قلبي أرسلها لتطمئنكِ أنني معكِ.",
+            "أنتِ يا رغد البداية الجديدة التي أعادت لي شغفي بالحياة وبالأحلام الكبيرة.",
+            "يا رغد، حتى المسافات الطويلة تبدو قصيرةً ومحتملة ما دمتِ في قلبي دائماً.",
+            "أحبكِ يا رغد حباً لا يقبل القسمة على اثنين، ولا يعرف التراجع أو التردد.",
+            "يا رغد، كأنكِ سحابةٌ بيضاء تمر فوق روحي فتمحو عنها كل غبار الأيام الماضية.",
+            "في كل دعاءٍ أرفعه إلى السماء يا رغد، يكون لاسمكِ النصيب الأول والأكبر.",
+            "يا رغد، أنتِ الجمال الذي لا يُقارن بغيره، لأنكِ تملكين بصمةً لا تشبه أحداً.",
+            "أعدكِ يا رغد أن أبقى دائماً السند الذي تتكئين عليه، والقلب الذي يصونكِ بحنان.",
+            "يا رغد، ضحكتكِ هي الموسيقى التي أتمنى أن أستيقظ عليها وأنام على صداها كل يوم.",
+            "أنتِ يا رغد القمر الذي اختار أن يضيء ليلي دون أن يطلب مني شيئاً في المقابل.",
+            "يا رغد، كلما نظرتُ إليكِ، أدركتُ أنني محظوظٌ أكثر مما أستحق بكثير.",
+            "في قلبي يا رغد غرفةٌ سريةٌ مغلقة، لا يملك مفتاحها أحدٌ سواكِ ولا يدخلها غيركِ.",
+            "يا رغد، أنتِ ليست مجرد حلمٍ جميل، أنتِ الواقع الأجمل الذي عشته في حياتي.",
+            "أحبكِ يا رغد في هدوئكِ وفي غضبكِ، في قربكِ وفي بعدكِ، وفي كل حالاتكِ.",
+            "يا رغد، أنتِ السر الجميل الذي أحتفظ به في أعمق نقطةٍ من روحي وأبتسم كلما تذكرته.",
+            "لو كان بإمكاني أن أعيد الزمن إلى الوراء يا رغد، لبحثتُ عنكِ أبكر بكثير لأحبكِ أكثر.",
+            "يا رغد، في حضوركِ يتوقف الوقت احتراماً لجمالكِ، وتنسى الساعة دقاتها.",
+            "أنتِ يا رغد النور الذي أرشدني حين كنتُ أمشي في عتمةٍ لم أرَ لها نهاية.",
+            "يا رغد، كل لحظةٍ أقضيها معكِ تساوي عندي سنين طويلةً قضيتها في انتظاركِ.",
+            "أحبكِ يا رغد لأنكِ ترين النور في داخلي حتى في اللحظات التي أظن فيها أنني مطفأ.",
+            "يا رغد، اسمكِ يشبه الوردة التي تتفتح في الصباح الباكر، مفعمةً بالعطر والندى.",
+            "أنتِ يا رغد الطمأنينة التي أبحث عنها في وسط هذا العالم المزدحم بالتفاصيل.",
+            "يا رغد، قلبي لا يعرف لغةً أخرى يتقنها بصدقٍ كما يتقن لغة حبكِ.",
+            "كلما مرّ يومٌ جديد يا رغد، أجد سبباً إضافياً يجعلني أتمسك بكِ أكثر من الأمس.",
+            "يا رغد، أنتِ الكنز الحقيقي الذي لا يُقدّر بثمن، ولا يُقاس بموازين الدنيا.",
+            "أحبكِ يا رغد بصدقٍ يشبه بياض الثلج، وبعمقٍ يشبه هدوء المحيط في منتصف الليل.",
+            "يا رغد، حتى الحروف تصبح أكثر أناقةً وجمالاً حين تُرتّب لتشكل اسمكِ.",
+            "أنتِ يا رغد الرفيقة التي يتمناها القلب في كل رحلة، والأمل الذي لا يخبو أبداً.",
+            "يا رغد، يكفي أن تبتسمي لي مرةً واحدة ليزول كل تعب الأسبوع دفعةً واحدة.",
+            "في عينيكِ يا رغد سحرٌ يجعلني أنسى ما كنتُ أريد قوله، وأكتفي بالتأمل.",
+            "يا رغد، أنتِ الحنين الذي يسكنني حين أغيب، والفرحة التي تغمرني حين أعود.",
+            "أحبكِ يا رغد لا لسببٍ مؤقت، بل لأن روحي تعرفت عليكِ وكأنها تعرفكِ منذ الأزل.",
+            "يا رغد، أنتِ الأمان الذي لا يتغير بتغير الظروف، والدفء الذي لا يبرد مهما طال الزمن.",
+            "كل عامٍ وكل يومٍ وكل لحظةٍ يا رغد، وأنتِ الأجمل في عيني والأقرب إلى قلبي.",
+            "يا رغد، لو كانت النجوم تتكلم، لأخبرتكِ كم مرةً سهرتُ أتأملكِ في خيالي.",
+            "أنتِ يا رغد الفرحة التي لم أطلبها، ولكن الله أرسلها لي لتكون جبرَ خاطري.",
+            "يا رغد، أحببتكِ بطريقةٍ تجعلني أرى العالم كله أجمل وأرحم مما كان عليه.",
+            "في ختام هذا السطر وبدايته يا رغد، أنتِ كل الحب الذي أعرفه وكل ما أريد أن أعيشه.",
+            "يا رغد، مهما قرأتِ هنا من كلمات، يبقى ما في قلبي لكِ أكبر وأعمق من أن يُكتب."
+        ];
+
+        /* =========================================================
+           2. إدارة الحالة والعناصر
+           ========================================================= */
+        let currentIndex = 0;
+        let autoPlayInterval = null;
+        let progressInterval = null;
+        const AUTO_DURATION = 5500; // 5.5 ثوانٍ لكل عبارة في الوضع التلقائي
+
+        const themes = [
+            { id: 'default', label: 'ليل عنابي', className: '' },
+            { id: 'rose', label: 'وردي مخملي', className: 'theme-velvet-rose' },
+            { id: 'gold', label: 'ذهبي دافئ', className: 'theme-warm-gold' }
+        ];
+        let currentThemeIdx = 0;
+
+        const quoteDisplay = document.getElementById('quote-display');
+        const quoteCounter = document.getElementById('quote-counter');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const randomBtn = document.getElementById('random-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const autoBtn = document.getElementById('auto-btn');
+        const autoIcon = document.getElementById('auto-icon');
+        const autoLabel = document.getElementById('auto-label');
+        const autoProgressContainer = document.getElementById('auto-progress-container');
+        const autoProgressBar = document.getElementById('auto-progress-bar');
+        const themeBtn = document.getElementById('theme-btn');
+        const themeLabel = document.getElementById('theme-label');
+        const toast = document.getElementById('toast');
+
+        /* عرض العبارة بحركة انتقالية ناعمة */
+        function renderQuote(index) {
+            quoteDisplay.classList.remove('quote-enter');
+            quoteDisplay.classList.add('quote-exit');
+
+            setTimeout(() => {
+                quoteDisplay.textContent = loveQuotes[index];
+                quoteCounter.textContent = `${index + 1} / ${loveQuotes.length}`;
+                quoteDisplay.classList.remove('quote-exit');
+                quoteDisplay.classList.add('quote-enter');
+            }, 300);
+        }
+
+        /* إطلاق شرارات قلوب خفيفة من مكان الزر */
+        function createHeartSparks(x, y, count = 14) {
+            const symbols = ['♥', '❤', '✦', '❀'];
+            const colors = ['#f4a8b8', '#ffc2d1', '#f3d5a5', '#ff758f'];
+
+            for (let i = 0; i < count; i++) {
+                const spark = document.createElement('span');
+                spark.className = 'spark-heart';
+                spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                spark.style.color = colors[Math.floor(Math.random() * colors.length)];
+                spark.style.left = `${x}px`;
+                spark.style.top = `${y}px`;
+                spark.style.fontSize = `${12 + Math.random() * 14}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 45 + Math.random() * 110;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 40; // تميل للأعلى قليلاً
+                const rot = (Math.random() - 0.5) * 90;
+                const duration = 0.7 + Math.random() * 0.6;
+
+                spark.style.setProperty('--tx', `${tx}px`);
+                spark.style.setProperty('--ty', `${ty}px`);
+                spark.style.setProperty('--rot', `${rot}deg`);
+                spark.style.setProperty('--duration', `${duration}s`);
+                spark.style.setProperty('--scale', `${0.8 + Math.random() * 0.7}`);
+
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), duration * 1000);
+            }
+        }
+
+        function triggerSparksFromElement(el) {
+            const rect = el.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            createHeartSparks(centerX, centerY, 15);
+        }
+
+        /* أحداث الأزرار */
+        nextBtn.addEventListener('click', (e) => {
+            currentIndex = (currentIndex + 1) % loveQuotes.length;
+            renderQuote(currentIndex);
+            createHeartSparks(e.clientX || nextBtn.getBoundingClientRect().left + nextBtn.offsetWidth / 2,
+                              e.clientY || nextBtn.getBoundingClientRect().top + nextBtn.offsetHeight / 2, 16);
+            if (autoPlayInterval) resetAutoProgress();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + loveQuotes.length) % loveQuotes.length;
+            renderQuote(currentIndex);
+            if (autoPlayInterval) resetAutoProgress();
+        });
+
+        randomBtn.addEventListener('click', () => {
+            let newIdx = currentIndex;
+            while (newIdx === currentIndex) {
+                newIdx = Math.floor(Math.random() * loveQuotes.length);
+            }
+            currentIndex = newIdx;
+            renderQuote(currentIndex);
+            triggerSparksFromElement(randomBtn);
+            if (autoPlayInterval) resetAutoProgress();
+        });
+
+        /* نسخ العبارة مع إشعار أنيق (باستخدام execCommand لدعم كل البيئات) */
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = `${loveQuotes[currentIndex]}\n— إلى رغد ♥`;
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                showToast('تم تجهيز العبارة للنسخ');
+            }
+            document.body.removeChild(textarea);
+        });
+
+        function showToast(customMsg) {
+            if (customMsg) {
+                toast.querySelector('span').textContent = customMsg;
+            } else {
+                toast.querySelector('span').textContent = 'تم نسخ العبارة لقلبكِ يا رغد';
+            }
+            toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        /* التبديل التلقائي */
+        function resetAutoProgress() {
+            let elapsed = 0;
+            autoProgressBar.style.width = '0%';
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                elapsed += 100;
+                const percent = Math.min((elapsed / AUTO_DURATION) * 100, 100);
+                autoProgressBar.style.width = `${percent}%`;
+            }, 100);
+
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % loveQuotes.length;
+                renderQuote(currentIndex);
+                elapsed = 0;
+                autoProgressBar.style.width = '0%';
+            }, AUTO_DURATION);
+        }
+
+        autoBtn.addEventListener('click', () => {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                clearInterval(progressInterval);
+                autoPlayInterval = null;
+                autoBtn.classList.remove('active-auto');
+                autoIcon.className = 'fa-solid fa-play';
+                autoLabel.textContent = 'تلقائي';
+                autoProgressContainer.classList.add('opacity-0');
+                autoProgressBar.style.width = '0%';
+            } else {
+                autoBtn.classList.add('active-auto');
+                autoIcon.className = 'fa-solid fa-pause';
+                autoLabel.textContent = 'إيقاف';
+                autoProgressContainer.classList.remove('opacity-0');
+                resetAutoProgress();
+            }
+        });
+
+        /* تغيير نغمة الإضاءة الرومنسية */
+        themeBtn.addEventListener('click', () => {
+            currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+            const theme = themes[currentThemeIdx];
+            document.body.className = `flex flex-col items-center justify-center px-4 py-8 sm:py-12 relative ${theme.className}`;
+            themeLabel.textContent = theme.label;
+        });
+
+        /* =========================================================
+           3. خلفية الكانفاس: نجوم متلألئة + بتلات ورد وقلوب خفيفة تتساقط
+           ========================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const stars = [];
+        const petals = [];
+        const STAR_COUNT = 85;
+        const PETAL_COUNT = 22;
+
+        function initParticles() {
+            stars.length = 0;
+            petals.length = 0;
+
+            for (let i = 0; i < STAR_COUNT; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.4 + 0.3,
+                    alpha: Math.random(),
+                    speed: 0.005 + Math.random() * 0.015,
+                    dir: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+
+            for (let i = 0; i < PETAL_COUNT; i++) {
+                petals.push(createPetal(true));
+            }
+        }
+
+        function createPetal(randomY = false) {
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height : -20,
+                size: 5 + Math.random() * 8,
+                speedY: 0.35 + Math.random() * 0.65,
+                speedX: (Math.random() - 0.5) * 0.4,
+                sway: Math.random() * Math.PI * 2,
+                swaySpeed: 0.01 + Math.random() * 0.02,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.02,
+                opacity: 0.25 + Math.random() * 0.4,
+                isHeart: Math.random() > 0.65
+            };
+        }
+
+        function drawHeart(x, y, size) {
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(x, y + topCurveHeight);
+            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.6, x, y + size);
+            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.6, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function drawPetalShape(x, y, size) {
+            ctx.beginPath();
+            ctx.ellipse(x, y, size * 0.6, size, 0, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function animateBackground() {
+            ctx.clearRect(0, 0, width, height);
+
+            // رسم النجوم المتلألئة
+            for (const s of stars) {
+                s.alpha += s.speed * s.dir;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 240, 245, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            // رسم البتلات والقلوب المتساقطة
+            const rootStyle = getComputedStyle(document.body);
+            const petalBaseColor = rootStyle.getPropertyValue('--petal-color').trim() || 'rgba(226, 114, 138, 0.55)';
+
+            for (let i = 0; i < petals.length; i++) {
+                const p = petals[i];
+                p.y += p.speedY;
+                p.sway += p.swaySpeed;
+                p.x += p.speedX + Math.sin(p.sway) * 0.45;
+                p.angle += p.spin;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.globalAlpha = p.opacity;
+                ctx.fillStyle = petalBaseColor;
+
+                if (p.isHeart) {
+                    drawHeart(0, -p.size / 2, p.size * 1.15);
+                } else {
+                    drawPetalShape(0, 0, p.size);
+                }
+                ctx.restore();
+
+                if (p.y > height + 25 || p.x < -30 || p.x > width + 30) {
+                    petals[i] = createPetal(false);
+                }
+            }
+
+            requestAnimationFrame(animateBackground);
+        }
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        /* التشغيل عند تحميل الصفحة */
+        window.onload = function () {
+            quoteDisplay.textContent = loveQuotes[0];
+            quoteCounter.textContent = `1 / ${loveQuotes.length}`;
+            initParticles();
+            animateBackground();
+        };
+    </script>
+</body>
+</html>
+```
