@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>♥</text></svg>">
+    <title>إلى رغد | 100 رسالة من القلب</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Amiri للغزل والشعر، Cairo و Tajawal للواجهات والأزرار -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at 50% 20%, #3a0d1c 0%, #1a0612 50%, #090208 100%);
+            --accent-color: #f4a8b8;
+            --accent-secondary: #ffd6e0;
+            --accent-glow: rgba(244, 168, 184, 0.35);
+            --gold-border: rgba(235, 195, 178, 0.35);
+            --glass-bg: rgba(25, 8, 18, 0.55);
+            --btn-gradient: linear-gradient(135deg, #8b1e3f 0%, #4d0d24 100%);
+            --btn-hover: linear-gradient(135deg, #a6264c 0%, #63112f 100%);
+            --petal-color: rgba(226, 114, 138, 0.55);
+        }
+
+        body.theme-velvet-rose {
+            --bg-gradient: radial-gradient(circle at 50% 20%, #5c1933 0%, #2b0b1a 55%, #12030b 100%);
+            --accent-color: #ffc2d1;
+            --accent-secondary: #ffe5ec;
+            --accent-glow: rgba(255, 194, 209, 0.45);
+            --gold-border: rgba(255, 205, 218, 0.4);
+            --glass-bg: rgba(45, 12, 26, 0.5);
+            --btn-gradient: linear-gradient(135deg, #c93b6b 0%, #7d193d 100%);
+            --btn-hover: linear-gradient(135deg, #e0487b 0%, #99204b 100%);
+            --petal-color: rgba(255, 170, 195, 0.6);
+        }
+
+        body.theme-warm-gold {
+            --bg-gradient: radial-gradient(circle at 50% 20%, #3d2817 0%, #1c100a 55%, #0a0503 100%);
+            --accent-color: #f3d5a5;
+            --accent-secondary: #fde8c8;
+            --accent-glow: rgba(243, 213, 165, 0.38);
+            --gold-border: rgba(243, 213, 165, 0.42);
+            --glass-bg: rgba(30, 18, 10, 0.58);
+            --btn-gradient: linear-gradient(135deg, #a67c37 0%, #5c3f14 100%);
+            --btn-hover: linear-gradient(135deg, #bf9043 0%, #75511b 100%);
+            --petal-color: rgba(243, 205, 140, 0.5);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-gradient);
+            color: #fdf2f4;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 1.2s ease;
+        }
+
+        .font-amiri { font-family: 'Amiri', serif; }
+        .font-cairo { font-family: 'Cairo', 'Tajawal', sans-serif; }
+
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--gold-border);
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.65),
+                0 0 40px var(--accent-glow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: border-color 0.8s ease, box-shadow 0.8s ease, background 0.8s ease;
+        }
+
+        .name-glow {
+            color: var(--accent-color);
+            text-shadow: 0 0 18px var(--accent-glow), 0 0 36px rgba(255, 255, 255, 0.15);
+            transition: color 0.8s ease, text-shadow 0.8s ease;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.18); opacity: 1; }
+        }
+
+        .heart-pulse {
+            animation: softPulse 1.8s ease-in-out infinite;
+            color: var(--accent-color);
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .no-clip-text,
+        .daily-quote-text,
+        #quote-display,
+        #daily-quote {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            display: block;
+            -webkit-line-clamp: unset;
+            max-width: 100%;
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        body.font-size-sm #quote-display { font-size: clamp(1.45rem, 2.7vw, 1.85rem); }
+        body.font-size-md #quote-display { font-size: clamp(1.75rem, 3.3vw, 2.25rem); }
+        body.font-size-lg #quote-display { font-size: clamp(2.05rem, 4vw, 2.65rem); }
+
+        .btn-romantic {
+            background: var(--btn-gradient);
+            border: 1px solid var(--gold-border);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 18px var(--accent-glow);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-romantic:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 26px var(--accent-glow);
+        }
+        .btn-romantic:active { transform: translateY(1px) scale(0.98); }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            transition: all 0.25s ease;
+        }
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--gold-border);
+            color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+        .btn-glass.active-pill,
+        .btn-glass.active-auto {
+            background: rgba(244, 168, 184, 0.2);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+        .btn-glass.confirm-armed {
+            background: rgba(239, 68, 68, 0.22);
+            border-color: rgba(248, 113, 113, 0.8);
+            color: #fecaca;
+        }
+
+        .btn-whatsapp {
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            color: #bbf7d0;
+            transition: all 0.25s ease;
+        }
+        .btn-whatsapp:hover {
+            background: rgba(34, 197, 94, 0.26);
+            border-color: rgba(74, 222, 128, 0.7);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .quote-text { transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+        .quote-exit { opacity: 0; transform: translateY(12px) scale(0.98); }
+        .quote-enter { opacity: 1; transform: translateY(0) scale(1); }
+
+        .swipe-card {
+            touch-action: pan-y;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .spark-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            font-size: 16px;
+            will-change: transform, opacity;
+            animation: sparkFly var(--duration, 1s) ease-out forwards;
+        }
+        @keyframes sparkFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(var(--scale, 1.2)) rotate(var(--rot, 45deg)); }
+        }
+
+        .progress-track { background: rgba(255, 255, 255, 0.08); }
+        .progress-fill { background: linear-gradient(90deg, transparent, var(--accent-color)); transition: width 0.1s linear; }
+
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 99px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: var(--gold-border); border-radius: 99px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .heart-pulse, .quote-text, .spark-heart { animation: none !important; transition: none !important; }
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #1f0a12 !important;
+                padding: 0 !important;
+            }
+            #bg-canvas, header, main, #toast, #favs-modal, #secret-modal, #welcome-overlay, .no-print {
+                display: none !important;
+            }
+            #gift-modal {
+                position: static !important;
+                display: flex !important;
+                background: transparent !important;
+                backdrop-filter: none !important;
+                padding: 0 !important;
+            }
+            #gift-card-box {
+                background: #ffffff !important;
+                color: #1f0a12 !important;
+                border: 2px solid #8b1e3f !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+            }
+            #gift-card-box .name-glow,
+            #gift-quote-text,
+            #gift-note-print,
+            #gift-date,
+            #gift-card-box p {
+                color: #1f0a12 !important;
+                text-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-start px-3 sm:px-6 py-5 sm:py-8 relative font-size-md">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- شاشة افتتاحية رومنسية لـ رغد -->
+    <div id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title" class="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#090208]/90 backdrop-blur-md transition-opacity duration-500">
+        <div class="glass-card w-full max-w-lg rounded-[2rem] p-8 sm:p-10 text-center space-y-5 relative overflow-hidden">
+            <div class="w-20 h-20 mx-auto rounded-full border border-[var(--gold-border)] flex items-center justify-center bg-white/5">
+                <i class="fa-solid fa-heart heart-pulse text-3xl"></i>
+            </div>
+            <p class="text-xs uppercase tracking-widest text-[var(--accent-color)] font-semibold">إهداء خاص إلى شريكة العمر</p>
+            <h2 id="welcome-title" class="font-amiri text-4xl sm:text-5xl font-bold name-glow">رغد — سكن القلب</h2>
+            <p class="font-amiri text-lg text-[var(--accent-secondary)] leading-relaxed no-clip-text">
+                «اسمكِ وحده يا رغد يبدو كأنه استراحةٌ دافئة من كل تعبٍ مرّ بروحي.»
+            </p>
+            <p class="text-sm text-white/80 leading-relaxed no-clip-text">
+                100 رسالة غزل ووفاء مخصصة لكِ وحدكِ، مع حفظ المفضلة، ونسبة الاستكشاف، وبطاقة إهداء، ومراسلة مباشرة.
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" id="enter-gift-btn" class="btn-romantic w-full sm:w-auto px-8 py-3.5 rounded-full font-cairo font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+                    <span>افتحي رسائلكِ</span>
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                </button>
+                <button type="button" id="skip-welcome-btn" class="btn-glass w-full sm:w-auto px-5 py-3.5 rounded-full text-xs sm:text-sm text-white/75 cursor-pointer">
+                    تخطي
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast -->
+    <div id="toast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-4 whitespace-nowrap">
+        <i class="fa-solid fa-heart text-[var(--accent-color)]"></i>
+        <span id="toast-msg">تم نسخ العبارة لقلبكِ يا رغد</span>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="relative z-10 w-full max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-5 px-2">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 shrink-0 rounded-full border border-[var(--gold-border)] bg-white/5 flex items-center justify-center">
+                <i class="fa-solid fa-heart heart-pulse text-lg"></i>
+            </div>
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="header-name-trigger" class="font-cairo font-bold text-lg text-white hover:text-[var(--accent-color)] transition cursor-pointer" title="اضغطي لفتح الرسالة السرية">رغد</button>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/10 border border-[var(--gold-border)] text-[var(--accent-color)] font-medium">
+                        إهداء خاص من القلب
+                    </span>
+                </div>
+                <p class="text-[11px] text-white/60 no-clip-text">100 رسالة غزل ووفاء مخصصة لرغد</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <div class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/85" title="عدد نقاط الوفاء والتفاعل">
+                <i class="fa-solid fa-heart text-[var(--accent-color)]"></i>
+                <span id="tap-counter" class="font-bold">0</span>
+            </div>
+
+            <div class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/85" title="نسبة استكشاف الرسائل">
+                <i class="fa-solid fa-compass text-[var(--accent-color)]"></i>
+                <span id="explored-badge" class="font-bold">0%</span>
+            </div>
+
+            <button type="button" id="sound-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="تشغيل أو كتم النغمة الهادئة">
+                <i id="sound-icon" class="fa-solid fa-volume-xmark text-white/70"></i>
+                <span id="sound-label" class="hidden sm:inline">صامت</span>
+            </button>
+
+            <button type="button" id="open-secret-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="الرسالة السرية">
+                <i id="secret-lock-icon" class="fa-solid fa-lock text-[var(--accent-color)]"></i>
+                <span class="hidden sm:inline">رسالة سرّية</span>
+                <span id="secret-progress-badge" class="px-1.5 py-0.5 rounded-full bg-[var(--accent-color)]/20 text-[var(--accent-color)] text-[10px] font-bold">0/5</span>
+            </button>
+
+            <button type="button" id="open-favs-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="العبارات المحفوظة">
+                <i class="fa-solid fa-bookmark text-[var(--accent-color)]"></i>
+                <span class="hidden sm:inline">المفضلة</span>
+                <span id="fav-count-badge" class="px-1.5 py-0.5 rounded-full bg-[var(--accent-color)]/20 text-[var(--accent-color)] text-[10px] font-bold">0</span>
+            </button>
+
+            <button type="button" id="open-gift-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="بطاقة إهداء قابلة للطباعة والمشاركة">
+                <i class="fa-solid fa-certificate text-[var(--accent-color)]"></i>
+                <span class="hidden sm:inline">بطاقة إهداء</span>
+            </button>
+
+            <button type="button" id="theme-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-white/90 cursor-pointer" title="تغيير الإضاءة الرومنسية">
+                <i class="fa-solid fa-palette text-[var(--accent-color)]"></i>
+                <span id="theme-label" class="hidden sm:inline">ليل عنابي</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center gap-4">
+
+        <!-- مؤشر حالة «مزاجكِ يا رغد» -->
+        <div class="w-full glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm text-[var(--accent-color)] font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-heart"></i>
+                <span>مزاجكِ يا رغد:</span>
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="مؤشر الحالة">
+                <button type="button" data-mood="all" id="mood-all-btn" class="mood-btn btn-glass active-pill px-3 py-1.5 rounded-full text-xs cursor-pointer">الكل (100)</button>
+                <button type="button" data-mood="missing" id="mood-missing-btn" class="mood-btn btn-glass px-3 py-1.5 rounded-full text-xs cursor-pointer">شوق وغزل</button>
+                <button type="button" data-mood="calm" id="mood-calm-btn" class="mood-btn btn-glass px-3 py-1.5 rounded-full text-xs cursor-pointer">سكينة وأمان</button>
+                <button type="button" data-mood="promise" id="mood-promise-btn" class="mood-btn btn-glass px-3 py-1.5 rounded-full text-xs cursor-pointer">وعود ووفاء</button>
+            </div>
+        </div>
+
+        <!-- البطاقة الزجاجية المركزية -->
+        <section id="quote-card" class="swipe-card glass-card w-full rounded-[2rem] p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+
+            <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: var(--accent-color);"></div>
+            <div class="absolute -bottom-24 -left-24 w-56 h-56 rounded-full opacity-15 blur-3xl pointer-events-none" style="background: var(--accent-color);"></div>
+
+            <div class="relative z-10 flex flex-col items-center mb-6 sm:mb-8">
+                <div class="w-full flex items-center justify-between gap-2 mb-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs text-[var(--accent-color)]">
+                        <i id="mood-badge-icon" class="fa-solid fa-feather-pointed"></i>
+                        <span id="mood-badge-label">رسائل رغد الخاصة</span>
+                    </div>
+
+                    <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white/5 border border-white/10" title="مستوى حجم الخط">
+                        <button type="button" data-font="font-size-sm" aria-pressed="false" class="font-size-btn px-2 py-0.5 rounded-full text-xs text-white/70 hover:text-white cursor-pointer">أ-</button>
+                        <button type="button" data-font="font-size-md" aria-pressed="true" class="font-size-btn active-pill px-2 py-0.5 rounded-full text-xs font-bold cursor-pointer">أ</button>
+                        <button type="button" data-font="font-size-lg" aria-pressed="false" class="font-size-btn px-2 py-0.5 rounded-full text-xs text-white/70 hover:text-white cursor-pointer">أ+</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mb-1">
+                    <span class="h-[1px] w-8 sm:w-14 bg-gradient-to-l from-[var(--accent-color)] to-transparent opacity-60"></span>
+                    <i class="fa-solid fa-heart heart-pulse text-lg sm:text-xl"></i>
+                    <span class="h-[1px] w-8 sm:w-14 bg-gradient-to-r from-[var(--accent-color)] to-transparent opacity-60"></span>
+                </div>
+                <h1 class="font-amiri text-5xl sm:text-6xl font-bold name-glow tracking-wide py-1">
+                    رغـد
+                </h1>
+                <p class="text-xs sm:text-sm text-white/60 tracking-widest mt-1 no-clip-text">
+                    حيث يبدأ الهدوء وتنتهي كل المسافات
+                </p>
+            </div>
+
+            <div class="relative z-10 min-h-[160px] sm:min-h-[185px] flex flex-col items-center justify-center my-4 sm:my-6 px-2">
+                <i class="fa-solid fa-quote-right text-2xl sm:text-3xl opacity-20 mb-3" style="color: var(--accent-color);"></i>
+                <p id="quote-display" aria-live="polite" class="quote-text quote-enter font-amiri leading-[1.7] sm:leading-[1.8] text-white/95 font-normal no-clip-text"></p>
+                <i class="fa-solid fa-quote-left text-2xl sm:text-3xl opacity-20 mt-3" style="color: var(--accent-color);"></i>
+            </div>
+
+            <div class="relative z-10 flex flex-col items-center gap-2 mb-7">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-white/80">
+                    <span>رسالة رقم</span>
+                    <span id="quote-counter" class="font-bold text-[var(--accent-color)]">1 / 100</span>
+                </div>
+                <div id="auto-progress-container" class="w-36 h-1 rounded-full progress-track overflow-hidden opacity-0 transition-opacity duration-300">
+                    <div id="auto-progress-bar" class="h-full w-0 progress-fill rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="relative z-10 flex justify-center mb-6">
+                <button type="button" id="next-btn" class="btn-romantic w-full sm:w-auto px-8 sm:px-12 py-4 rounded-full text-base sm:text-lg font-medium text-white flex items-center justify-center gap-3 cursor-pointer">
+                    <span>اقرئي رسالتي التالية</span>
+                    <i class="fa-solid fa-wand-magic-sparkles text-[var(--accent-color)]"></i>
+                </button>
+            </div>
+
+            <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-4 border-t border-white/10">
+                <button type="button" id="prev-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer" title="الرسالة السابقة">
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span class="hidden sm:inline">السابقة</span>
+                </button>
+
+                <button type="button" id="random-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer" title="رسالة عشوائية">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <span>عشوائي</span>
+                </button>
+
+                <button type="button" id="fav-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer" title="حفظ في المفضلة">
+                    <i id="fav-icon" class="fa-regular fa-bookmark"></i>
+                    <span class="hidden sm:inline">حفظ</span>
+                </button>
+
+                <button type="button" id="copy-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer" title="نسخ العبارة الحالية">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ</span>
+                </button>
+
+                <button type="button" id="share-quote-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer" title="مشاركة العبارة الحالية">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+
+                <a id="whatsapp-quote-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-3.5 py-2.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer" title="مراسلة واتساب على +963996372761">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>راسليني</span>
+                </a>
+
+                <button type="button" id="auto-btn" class="btn-glass px-3.5 py-2.5 rounded-full text-xs sm:text-sm text-white/85 flex items-center gap-1.5 cursor-pointer" title="تشغيل/إيقاف التبديل التلقائي">
+                    <i id="auto-icon" class="fa-solid fa-play"></i>
+                    <span id="auto-label">تلقائي</span>
+                </button>
+            </div>
+
+            <p class="relative z-10 mt-4 text-[11px] text-white/45 hidden sm:block">
+                اختصارات: <span class="text-white/70">Space</span> لرسالة جديدة • <span class="text-white/70">← / →</span> للتنقل • سحب باللمس على الموبايل
+            </p>
+        </section>
+
+        <!-- بطاقة رسالة اليوم -->
+        <section class="glass-card w-full rounded-2xl px-5 py-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs sm:text-sm text-[var(--accent-color)] font-semibold">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>رسالة اليوم لكِ يا رغد:</span>
+                </div>
+                <button type="button" id="copy-daily-btn" class="btn-glass px-3 py-1 rounded-full text-xs text-white/85 flex items-center gap-1.5 cursor-pointer" title="نسخ رسالة اليوم">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ</span>
+                </button>
+            </div>
+            <p id="daily-quote" class="daily-quote-text font-amiri text-lg sm:text-xl leading-relaxed text-white/95"></p>
+        </section>
+
+        <footer class="mt-2 mb-5 text-center text-xs text-white/50 font-light no-clip-text px-2">
+            كُتبت كل كلمة هنا لتخبركِ بأنكِ الأجمل دائماً يا رغد &hearts;
+        </footer>
+    </main>
+
+    <!-- نافذة الرسالة السرية -->
+    <div id="secret-modal" role="dialog" aria-modal="true" aria-labelledby="secret-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-lg rounded-[2rem] p-7 sm:p-9 text-center space-y-5 relative">
+            <button type="button" id="close-secret-btn" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-16 h-16 rounded-full border border-[var(--gold-border)] bg-white/5 flex items-center justify-center mx-auto">
+                <i class="fa-solid fa-envelope-open-text text-2xl text-[var(--accent-color)]"></i>
+            </div>
+            <h2 id="secret-title" class="font-amiri text-3xl font-bold name-glow">رسالة سرّية لكِ يا رغد</h2>
+            <p class="font-amiri text-xl leading-relaxed text-white/95 no-clip-text">
+                يا رغد، مهما تغيرت الأيام وتبدلت الوجوه، تبقين أنتِ السكن الذي أعود إليه والوعد الذي أتمسك به بكل قلبي. وجودكِ في حياتي هو أجمل نعمة.
+            </p>
+            <p class="text-sm font-cairo font-semibold text-[var(--accent-color)]">— إلى رغد ♥</p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="copy-secret-btn" class="btn-glass px-5 py-2.5 rounded-full text-xs sm:text-sm text-white/90 inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ الرسالة</span>
+                </button>
+                <a id="whatsapp-secret-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-5 py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>راسليني</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة المفضلة -->
+    <div id="favs-modal" role="dialog" aria-modal="true" aria-labelledby="favs-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-xl max-h-[82vh] rounded-3xl p-6 flex flex-col relative">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-[var(--accent-color)]"></i>
+                    <h2 id="favs-title" class="font-cairo font-bold text-lg text-white">رسائل رغد المحفوظة</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="reset-progress-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs text-white/90 flex items-center gap-1.5 cursor-pointer" title="إعادة ضبط التقدم والعدادات">
+                        <i class="fa-solid fa-rotate-left text-[var(--accent-color)]"></i>
+                        <span id="reset-progress-label">إعادة ضبط</span>
+                    </button>
+                    <button type="button" id="export-favs-btn" class="btn-glass px-3 py-1.5 rounded-full text-xs text-white/90 flex items-center gap-1.5 cursor-pointer" title="نسخ أو تصدير المفضلة">
+                        <i class="fa-solid fa-download text-[var(--accent-color)]"></i>
+                        <span>تصدير</span>
+                    </button>
+                    <button type="button" id="close-favs-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="favs-list" class="custom-scroll overflow-y-auto py-4 space-y-3 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- نافذة بطاقة الإهداء -->
+    <div id="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div id="gift-card-box" class="glass-card w-full max-w-xl rounded-[2rem] p-7 sm:p-9 text-center space-y-5 relative">
+            <button type="button" id="close-gift-btn" class="no-print absolute top-5 left-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/5 border border-[var(--gold-border)] text-xs text-[var(--accent-color)]">
+                <i class="fa-solid fa-certificate"></i>
+                <span>بطاقة إهداء خاصة إلى رغد</span>
+            </div>
+
+            <div class="w-16 h-16 rounded-full border border-[var(--gold-border)] bg-white/5 flex items-center justify-center mx-auto">
+                <i class="fa-solid fa-heart heart-pulse text-2xl"></i>
+            </div>
+
+            <h2 id="gift-title" class="font-amiri text-4xl font-bold name-glow">رغد — سكن القلب</h2>
+            <p class="text-xs text-white/65"><span id="gift-date"></span></p>
+
+            <div class="py-5 px-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                <p id="gift-quote-text" class="font-amiri text-2xl sm:text-3xl leading-relaxed text-white/95 no-clip-text"></p>
+                <p id="gift-note-print" class="hidden font-amiri text-lg text-[var(--accent-secondary)]"></p>
+            </div>
+
+            <div class="no-print text-right">
+                <label for="gift-note-input" class="block text-xs text-white/70 mb-1.5">ملاحظة إهداء قصيرة (اختيارية)</label>
+                <input id="gift-note-input" type="text" maxlength="140" placeholder="اكتبي سطراً إضافياً قبل الطباعة أو الإرسال..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[var(--accent-color)]">
+            </div>
+
+            <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button type="button" id="print-gift-btn" class="btn-romantic px-6 py-2.5 rounded-full text-sm font-cairo font-semibold text-white flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة البطاقة</span>
+                </button>
+                <button type="button" id="copy-gift-btn" class="btn-glass px-5 py-2.5 rounded-full text-sm text-white/90 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ نص الإهداء</span>
+                </button>
+                <a id="whatsapp-gift-btn" href="https://wa.me/963996372761" target="_blank" rel="noopener noreferrer" class="btn-whatsapp px-5 py-2.5 rounded-full text-sm flex items-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>راسليني</span>
+                </a>
+                <button type="button" id="share-gift-btn" class="btn-glass px-5 py-2.5 rounded-full text-sm text-white/90 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>مشاركة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. مصفوفة الـ 100 عبارة غزلية خاصة برغد مع وسم مزاج صريح
+           ========================================================= */
+        const MOOD_META = {
+            missing: { label: 'شوق وغزل', icon: 'fa-heart' },
+            calm: { label: 'سكينة وأمان', icon: 'fa-feather-pointed' },
+            promise: { label: 'وعود ووفاء', icon: 'fa-gem' }
+        };
+
+        const rawLoveQuotes = [
+            ["missing", "يا رغد، كأنكِ صيغةٌ أخرى للطافة حين يقرر هذا العالم أن يبتسم أخيراً لقلبي."],
+            ["calm", "اسمكِ وحده يا رغد يبدو كأنه استراحةٌ دافئة من كل تعبٍ مرّ بروحي."],
+            ["calm", "لو كان للهدوء صوتٌ يا رغد، لما اختلف أبداً عن وقع ضحكتكِ في مسمعي."],
+            ["calm", "أحبكِ يا رغد لا لأنكِ الأجمل فحسب، بل لأنكِ الطريقة الوحيدة التي أفهم بها معنى الأمان."],
+            ["missing", "كلما مرّ طيفكِ بخاطري يا رغد، ترتّب قلبي من تلقاء نفسه كأنه يستعد لعيدٍ جديد."],
+            ["promise", "رغد، أنتِ ليست مجرد شخصٍ أحبه، أنتِ الجهة التي يميل إليها قلبي كلما ضاع الاتجاه."],
+            ["missing", "ما بين عيونكِ وقلبي يا رغد، هناك لغةٌ سرية لا تفهمها إلا النجوم الساهرة."],
+            ["missing", "يا رغد، وجهكِ هو الدليل الوحيد الذي يجعلني أؤمن أن الجمال خُلق ليُرى بالقلب قبل العين."],
+            ["missing", "أخبريني يا رغد، كيف استطعتِ أن تجمعي كل هذا الرقي والدفء في اسمٍ من ثلاثة أحرف؟"],
+            ["missing", "حين تبتسمين يا رغد، أشعر وكأنني أستردّ كل اللحظات الجميلة التي فاتتني قبلكِ."],
+            ["calm", "يا رغد، وجودكِ بجانبي يشبه فنجان قهوةٍ دافئ في ليلة شتاءٍ باردة، لا يُملّ ولا يُستبدل."],
+            ["calm", "لأنكِ رغد، صار للصباح طعمٌ آخر، وللمساء حكايةٌ لا تنتهي إلا على همس اسمكِ."],
+            ["promise", "في قاموسي يا رغد، لم تعد السعادة كلمةً مبهمة؛ صارت تعني بكل بساطة أن أراكِ بخير."],
+            ["missing", "كل القصائد التي كُتبت في الحب يا رغد، كانت مجرد محاولاتٍ أولى لوصف لحظةٍ من حضوركِ."],
+            ["promise", "أحب فيكِ يا رغد تلك التفاصيل الصغيرة التي لا ينتبه لها أحد، بينما أعيش أنا عليها عمراً كاملاً."],
+            ["calm", "يا رغد، أنتِ الأغنية الهادئة التي أعود إليها كلما صار ضجيج الحياة أعلى من احتمالي."],
+            ["promise", "لو أُعطيت ألف قلبٍ يا رغد، لاخترتُ أن ينبض جميعها باسمكِ وفي سبيل ابتسامتكِ."],
+            ["promise", "هناك وجوهٌ نراها فننسى، ووجهكِ يا رغد يُرى مرةً واحدة فيستقر في الذاكرة إلى الأبد."],
+            ["calm", "يا رغد، كأن الله وضع في روحكِ شيئاً من غيمات الصباح، رقيقاً ونقياً ومريحاً للنظر."],
+            ["missing", "عندما أتحدث عنكِ يا رغد، ألاحظ أن نبرتي تتغير، وكأن قلبي هو الذي يتولى الكلام بدلاً مني."],
+            ["missing", "أنتِ يا رغد الاستثناء الوحيد الذي هزم كل قواعدي، وفتح لي باباً لم أعرف أنه موجود."],
+            ["calm", "يا رغد، في حضوركِ تذوب كل المسافات، ويصبح الصمت معكِ أجمل من ألف حديث."],
+            ["calm", "أشكر الحياة يا رغد لأنها أهدتني قلبكِ، فبفضله عرفت كيف تكون الطمأنينة الحقيقية."],
+            ["missing", "كل نجمةٍ في هذه السماء الليلة يا رغد، تشبه لمعة عينيكِ حين تضحكين من قلبكِ."],
+            ["missing", "يا رغد، أنتِ القصيدة التي لم أستطع إنهاءها، لأن كل يومٍ معكِ يضيف إليها بيتاً أجمل."],
+            ["missing", "لو كان بإمكاني أن أهديكِ شيئاً يا رغد، لأهديتكِ عينَيّ لترَي كم تبدين مذهلةً في نظري."],
+            ["calm", "رغد، حضوركِ يمحو الخوف من صدري، ويعيد ترتيب فوضى أيامي بلمسةٍ واحدة غير مرئية."],
+            ["promise", "أحبكِ يا رغد حباً هادئاً وعميقاً، كجذور شجرةٍ قديمة لا تهزّها رياح الوقت."],
+            ["calm", "يا رغد، أنتِ المكان الذي أعود إليه حين يتعبني التظاهر بالقوة أمام العالم."],
+            ["missing", "كلما ناديتكِ يا رغد، شعرت أنني أنادي على كل ما هو جميل وصادق في هذا الكون."],
+            ["promise", "في عينيكِ يا رغد، أرى مستقبلاً يشبهني، ويشبه كل الأمنيات التي خبأتها طويلاً."],
+            ["promise", "يا رغد، حتى لو عشتُ عمراً مضاعفاً، فلن أكتفي من تأمل تفاصيلكِ التي لا تشيخ."],
+            ["missing", "أنتِ يا رغد اللحن الذي يعزف على أوتار قلبي دون أن يلمسها أحد سواكِ."],
+            ["missing", "يا رغد، أنتِ لستِ جزءاً من يومي فحسب، أنتِ السبب الذي يجعل اليوم يستحق أن يُعاش."],
+            ["missing", "عندما أرى اسمكِ يضيء شاشتي يا رغد، يضيء معه شيءٌ عميقٌ في صدري."],
+            ["missing", "يا رغد، لو كانت الأماني تُقطف كالورد، لجمعتُ لكِ بستاناً كاملاً ووضعته بين يديكِ."],
+            ["promise", "أحبكِ يا رغد بكل ما فيكِ، بقوتكِ ولطافتكِ، بهدوئكِ وعفويتكِ، لأنكِ حقيقيةٌ تماماً."],
+            ["missing", "يا رغد، أحياناً أشعر أن الكلمات أضيق من أن تحمل ما أشعر به تجاهكِ في لحظة صمت."],
+            ["promise", "في كل مرةٍ أظن فيها أنني وصلتُ إلى ذروة حبي لكِ يا رغد، يفاجئني قلبي بمساحةٍ جديدة."],
+            ["calm", "رغد، أنتِ الدفء الذي يغنيني عن شمس الشتاء، والنسيم الذي يبرد ليالي الصيف."],
+            ["promise", "لو كان لي أن أختار من أكون في حياتكِ يا رغد، لاخترتُ أن أكون سبب ابتسامتكِ الدائمة."],
+            ["calm", "يا رغد، كأنكِ خُلقتِ من ضوءٍ هادئ، لا يؤذي العين بل يداويها كلما أرهقها السهر."],
+            ["missing", "أنتِ يا رغد الحكاية التي أريد أن أقرأها كل ليلة، دون أن أصل أبداً إلى صفحتها الأخيرة."],
+            ["calm", "يا رغد، صوتكِ يحمل في طياته سحراً خاصاً يجعل قلبي يهدأ فوراً مهما كان مضطرباً."],
+            ["missing", "أغار عليكِ يا رغد حتى من النسيم الذي يلامس شعركِ، ومن الكلمات التي تقرئينها لغيري."],
+            ["calm", "يا رغد، معكِ فقط اكتشفتُ أن الحب ليس ضجيجاً وعواصف، بل سكينةٌ عميقةٌ تشبهكِ."],
+            ["promise", "كل الطرق التي مشيتها في حياتي يا رغد، كانت في حقيقتها تمهيداً جميلاً للوصول إليكِ."],
+            ["promise", "يا رغد، أنتِ الزهرة الوحيدة التي لا تذبل في حديقة قلبي مهما تعاقبت الفصول."],
+            ["missing", "حين أقول لكِ «أحبكِ» يا رغد، فأنا أقصد أنني أجد نفسي كلما اقتربتُ منكِ."],
+            ["calm", "يا رغد، عيناكِ هما الميناء الذي ترسو فيه كل سفني المتعبة من إبحار الأيام."],
+            ["calm", "أنتِ يا رغد المعجزة الهادئة التي حدثت لي حين لم أكن أتوقع حدوث أي شيء جميل."],
+            ["missing", "يا رغد، لو كتبتُ اسمكِ على كل نجمةٍ في السماء، لبدت الليالي أكثر إشراقاً ودفئاً."],
+            ["calm", "أحب فيكِ يا رغد نقاء روحكِ الذي يتجلى في كلماتكِ، وفي نظراتكِ، وفي كل ما تفعلين."],
+            ["calm", "يا رغد، وجودكِ هو الإجابة الصحيحة عن كل الأسئلة التي كنتُ أطرحها على الحياة."],
+            ["calm", "كلما شعرتُ بالضيق يا رغد، يكفي أن أتذكر أنكِ موجودةٌ في هذا العالم ليعود لي الأمل."],
+            ["calm", "يا رغد، أنتِ كالمطر الأول في صحراء القلب، تأتين فجأة فتخضرّ بكِ كل الزوايا."],
+            ["calm", "أحبكِ يا رغد لأنكِ تمنحينني حرية أن أكون على طبيعتي دون أي خوفٍ أو تكلّف."],
+            ["missing", "يا رغد، في ملامحكِ شيءٌ من الطفولة البريئة، وشيءٌ من الحكمة التي تأسر الروح."],
+            ["missing", "لو سألني أحدٌ عن أجمل ما رأيتُ في حياتي، لذكرتُ ضحكتكِ يا رغد قبل كل شيء."],
+            ["promise", "يا رغد، أنتِ الوعد الذي قطعته السماء لقلبي بأن الأيام القادمة ستكون أرحم وأجمل."],
+            ["promise", "أشعر بالفخر يا رغد لأنني أحببتُ إنسانةً بهذه الرقة وهذا الجمال الداخلي الفريد."],
+            ["promise", "يا رغد، كل رسالةٍ أكتبها لكِ هي قطعةٌ صغيرةٌ من قلبي أرسلها لتطمئنكِ أنني معكِ."],
+            ["promise", "أنتِ يا رغد البداية الجديدة التي أعادت لي شغفي بالحياة وبالأحلام الكبيرة."],
+            ["promise", "يا رغد، حتى المسافات الطويلة تبدو قصيرةً ومحتملة ما دمتِ في قلبي دائماً."],
+            ["promise", "أحبكِ يا رغد حباً لا يقبل القسمة على اثنين، ولا يعرف التراجع أو التردد."],
+            ["calm", "يا رغد، كأنكِ سحابةٌ بيضاء تمر فوق روحي فتمحو عنها كل غبار الأيام الماضية."],
+            ["promise", "في كل دعاءٍ أرفعه إلى السماء يا رغد، يكون لاسمكِ النصيب الأول والأكبر."],
+            ["missing", "يا رغد، أنتِ الجمال الذي لا يُقارن بغيره، لأنكِ تملكين بصمةً لا تشبه أحداً."],
+            ["promise", "أعدكِ يا رغد أن أبقى دائماً السند الذي تتكئين عليه، والقلب الذي يصونكِ بحنان."],
+            ["missing", "يا رغد، ضحكتكِ هي الموسيقى التي أتمنى أن أستيقظ عليها وأنام على صداها كل يوم."],
+            ["missing", "أنتِ يا رغد القمر الذي اختار أن يضيء ليلي دون أن يطلب مني شيئاً في المقابل."],
+            ["promise", "يا رغد، كلما نظرتُ إليكِ، أدركتُ أنني محظوظٌ أكثر مما أستحق بكثير."],
+            ["promise", "في قلبي يا رغد غرفةٌ سريةٌ مغلقة، لا يملك مفتاحها أحدٌ سواكِ ولا يدخلها غيركِ."],
+            ["promise", "يا رغد، أنتِ ليست مجرد حلمٍ جميل، أنتِ الواقع الأجمل الذي عشته في حياتي."],
+            ["promise", "أحبكِ يا رغد في هدوئكِ وفي غضبكِ، في قربكِ وفي بعدكِ، وفي كل حالاتكِ."],
+            ["missing", "يا رغد، أنتِ السر الجميل الذي أحتفظ به في أعمق نقطةٍ من روحي وأبتسم كلما تذكرته."],
+            ["missing", "لو كان بإمكاني أن أعيد الزمن إلى الوراء يا رغد، لبحثتُ عنكِ أبكر بكثير لأحبكِ أكثر."],
+            ["missing", "يا رغد، في حضوركِ يتوقف الوقت احتراماً لجمالكِ، وتنسى الساعة دقاتها."],
+            ["calm", "أنتِ يا رغد النور الذي أرشدني حين كنتُ أمشي في عتمةٍ لم أرَ لها نهاية."],
+            ["promise", "يا رغد، كل لحظةٍ أقضيها معكِ تساوي عندي سنين طويلةً قضيتها في انتظاركِ."],
+            ["calm", "أحبكِ يا رغد لأنكِ ترين النور في داخلي حتى في اللحظات التي أظن فيها أنني مطفأ."],
+            ["missing", "يا رغد، اسمكِ يشبه الوردة التي تتفتح في الصباح الباكر، مفعمةً بالعطر والندى."],
+            ["calm", "أنتِ يا رغد الطمأنينة التي أبحث عنها في وسط هذا العالم المزدحم بالتفاصيل."],
+            ["promise", "يا رغد، قلبي لا يعرف لغةً أخرى يتقنها بصدقٍ كما يتقن لغة حبكِ."],
+            ["promise", "كلما مرّ يومٌ جديد يا رغد، أجد سبباً إضافياً يجعلني أتمسك بكِ أكثر من الأمس."],
+            ["promise", "يا رغد، أنتِ الكنز الحقيقي الذي لا يُقدّر بثمن، ولا يُقاس بموازين الدنيا."],
+            ["promise", "أحبكِ يا رغد بصدقٍ يشبه بياض الثلج، وبعمقٍ يشبه هدوء المحيط في منتصف الليل."],
+            ["missing", "يا رغد، حتى الحروف تصبح أكثر أناقةً وجمالاً حين تُرتّب لتشكل اسمكِ."],
+            ["promise", "أنتِ يا رغد الرفيقة التي يتمناها القلب في كل رحلة، والأمل الذي لا يخبو أبداً."],
+            ["calm", "يا رغد، يكفي أن تبتسمي لي مرةً واحدة ليزول كل تعب الأسبوع دفعةً واحدة."],
+            ["missing", "في عينيكِ يا رغد سحرٌ يجعلني أنسى ما كنتُ أريد قوله، وأكتفي بالتأمل."],
+            ["missing", "يا رغد، أنتِ الحنين الذي يسكنني حين أغيب، والفرحة التي تغمرني حين أعود."],
+            ["promise", "أحبكِ يا رغد لا لسببٍ مؤقت، بل لأن روحي تعرفت عليكِ وكأنها تعرفكِ منذ الأزل."],
+            ["calm", "يا رغد، أنتِ الأمان الذي لا يتغير بتغير الظروف، والدفء الذي لا يبرد مهما طال الزمن."],
+            ["promise", "كل عامٍ وكل يومٍ وكل لحظةٍ يا رغد، وأنتِ الأجمل في عيني والأقرب إلى قلبي."],
+            ["missing", "يا رغد، لو كانت النجوم تتكلم، لأخبرتكِ كم مرةً سهرتُ أتأملكِ في خيالي."],
+            ["calm", "أنتِ يا رغد الفرحة التي لم أطلبها، ولكن الله أرسلها لي لتكون جبرَ خاطري."],
+            ["calm", "يا رغد، أحببتكِ بطريقةٍ تجعلني أرى العالم كله أجمل وأرحم مما كان عليه."],
+            ["promise", "في ختام هذا السطر وبدايته يا رغد، أنتِ كل الحب الذي أعرفه وكل ما أريد أن أعيشه."],
+            ["promise", "يا رغد، مهما قرأتِ هنا من كلمات، يبقى ما في قلبي لكِ أكبر وأعمق من أن يُكتب."]
+        ];
+
+        const loveQuotes = rawLoveQuotes.map(([mood, text], idx) => ({
+            id: `raghad-${idx}`,
+            mood,
+            catLabel: MOOD_META[mood]?.label || 'رسائل رغد الخاصة',
+            icon: MOOD_META[mood]?.icon || 'fa-heart',
+            text
+        }));
+
+        const WHATSAPP_PHONE = '963996372761';
+
+        /* =========================================================
+           2. إدارة الحالة والتخزين الخاص برغد (raghad_pro_*)
+           ========================================================= */
+        function readStorageArray(key) {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function readStorageInt(key, fallback = 0) {
+            try {
+                const val = parseInt(localStorage.getItem(key) || String(fallback), 10);
+                return Number.isFinite(val) ? val : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function readStorageString(key, fallback = '') {
+            try {
+                return localStorage.getItem(key) || fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function writeStorage(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch {}
+        }
+
+        const themes = [
+            { id: 'default', label: 'ليل عنابي', className: '' },
+            { id: 'rose', label: 'وردي مخملي', className: 'theme-velvet-rose' },
+            { id: 'gold', label: 'ذهبي دافئ', className: 'theme-warm-gold' }
+        ];
+
+        const SECRET_REQUIRED_CLICKS = 5;
+        let currentMood = ['all', 'missing', 'calm', 'promise'].includes(readStorageString('raghad_pro_mood'))
+            ? readStorageString('raghad_pro_mood')
+            : 'all';
+        let filteredQuotes = [];
+        let currentIndex = 0;
+        let currentFontClass = ['font-size-sm', 'font-size-md', 'font-size-lg'].includes(readStorageString('raghad_pro_font'))
+            ? readStorageString('raghad_pro_font')
+            : 'font-size-md';
+
+        let autoPlayInterval = null;
+        let progressInterval = null;
+        let quoteAnimTimer = null;
+        let toastTimer = null;
+        let resetConfirmTimer = null;
+        let resetArmed = false;
+        let isWelcomeClosed = false;
+        let isTabVisible = !document.hidden;
+        let soundEnabled = readStorageString('raghad_pro_sound', '0') === '1';
+        let audioCtx = null;
+        const AUTO_DURATION = 5500;
+
+        let favorites = readStorageArray('raghad_pro_favorites');
+        let exploredIds = new Set(readStorageArray('raghad_pro_explored'));
+        let tapCount = readStorageInt('raghad_pro_tap_count', 0);
+        let secretClicks = Math.min(SECRET_REQUIRED_CLICKS, Math.max(0, readStorageInt('raghad_pro_secret_clicks', 0)));
+        const savedThemeId = readStorageString('raghad_pro_theme', 'default');
+        let currentThemeIdx = Math.max(0, themes.findIndex(t => t.id === savedThemeId));
+
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+        const enterGiftBtn = document.getElementById('enter-gift-btn');
+        const skipWelcomeBtn = document.getElementById('skip-welcome-btn');
+
+        const quoteCard = document.getElementById('quote-card');
+        const quoteDisplay = document.getElementById('quote-display');
+        const quoteCounter = document.getElementById('quote-counter');
+        const moodBadgeIcon = document.getElementById('mood-badge-icon');
+        const moodBadgeLabel = document.getElementById('mood-badge-label');
+        const tapCounterEl = document.getElementById('tap-counter');
+        const exploredBadgeEl = document.getElementById('explored-badge');
+        const soundBtn = document.getElementById('sound-btn');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundLabel = document.getElementById('sound-label');
+        const favCountBadge = document.getElementById('fav-count-badge');
+        const favIcon = document.getElementById('fav-icon');
+        const dailyQuoteEl = document.getElementById('daily-quote');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+
+        const moodAllBtn = document.getElementById('mood-all-btn');
+        const moodMissingBtn = document.getElementById('mood-missing-btn');
+        const moodCalmBtn = document.getElementById('mood-calm-btn');
+        const moodPromiseBtn = document.getElementById('mood-promise-btn');
+
+        const headerNameTrigger = document.getElementById('header-name-trigger');
+        const openSecretBtn = document.getElementById('open-secret-btn');
+        const secretLockIcon = document.getElementById('secret-lock-icon');
+        const secretProgressBadge = document.getElementById('secret-progress-badge');
+        const secretModal = document.getElementById('secret-modal');
+        const closeSecretBtn = document.getElementById('close-secret-btn');
+        const copySecretBtn = document.getElementById('copy-secret-btn');
+        const whatsappSecretBtn = document.getElementById('whatsapp-secret-btn');
+
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const randomBtn = document.getElementById('random-btn');
+        const favBtn = document.getElementById('fav-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const shareQuoteBtn = document.getElementById('share-quote-btn');
+        const whatsappQuoteBtn = document.getElementById('whatsapp-quote-btn');
+        const copyDailyBtn = document.getElementById('copy-daily-btn');
+        const autoBtn = document.getElementById('auto-btn');
+        const autoIcon = document.getElementById('auto-icon');
+        const autoLabel = document.getElementById('auto-label');
+        const autoProgressContainer = document.getElementById('auto-progress-container');
+        const autoProgressBar = document.getElementById('auto-progress-bar');
+        const themeBtn = document.getElementById('theme-btn');
+        const themeLabel = document.getElementById('theme-label');
+
+        const favsModal = document.getElementById('favs-modal');
+        const openFavsBtn = document.getElementById('open-favs-btn');
+        const closeFavsBtn = document.getElementById('close-favs-btn');
+        const resetProgressBtn = document.getElementById('reset-progress-btn');
+        const resetProgressLabel = document.getElementById('reset-progress-label');
+        const exportFavsBtn = document.getElementById('export-favs-btn');
+        const favsList = document.getElementById('favs-list');
+
+        const giftModal = document.getElementById('gift-modal');
+        const openGiftBtn = document.getElementById('open-gift-btn');
+        const closeGiftBtn = document.getElementById('close-gift-btn');
+        const printGiftBtn = document.getElementById('print-gift-btn');
+        const copyGiftBtn = document.getElementById('copy-gift-btn');
+        const whatsappGiftBtn = document.getElementById('whatsapp-gift-btn');
+        const shareGiftBtn = document.getElementById('share-gift-btn');
+        const giftQuoteText = document.getElementById('gift-quote-text');
+        const giftNoteInput = document.getElementById('gift-note-input');
+        const giftNotePrint = document.getElementById('gift-note-print');
+        const giftDate = document.getElementById('gift-date');
+
+        function buildWhatsAppUrl(message) {
+            return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+        }
+
+        function updateWhatsAppLinks() {
+            const current = filteredQuotes[currentIndex];
+            const quoteMsg = current
+                ? `راسليني\n${current.text}\n— إلى رغد ♥`
+                : 'راسليني';
+            whatsappQuoteBtn.href = buildWhatsAppUrl(quoteMsg);
+
+            const secretMsg = 'راسليني\nرسالة سرّية — إلى رغد ♥';
+            whatsappSecretBtn.href = buildWhatsAppUrl(secretMsg);
+
+            const note = giftNoteInput.value.trim();
+            const giftText = giftQuoteText.textContent || (current ? current.text : '');
+            const giftMsg = [
+                'راسليني',
+                'بطاقة إهداء — إلى رغد ♥',
+                giftText,
+                note ? `ملاحظة: ${note}` : ''
+            ].filter(Boolean).join('\n');
+            whatsappGiftBtn.href = buildWhatsAppUrl(giftMsg);
+        }
+
+        function playGentleChime(freq = 587.33) {
+            if (!soundEnabled) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.46);
+            } catch {}
+        }
+
+        function syncSoundUI() {
+            soundIcon.className = soundEnabled
+                ? 'fa-solid fa-volume-high text-[var(--accent-color)]'
+                : 'fa-solid fa-volume-xmark text-white/70';
+            soundLabel.textContent = soundEnabled ? 'نغمة' : 'صامت';
+            soundBtn.classList.toggle('active-pill', soundEnabled);
+        }
+
+        function updateExploredUI() {
+            const pct = Math.min(100, Math.round((exploredIds.size / loveQuotes.length) * 100));
+            exploredBadgeEl.textContent = `${pct}%`;
+            exploredBadgeEl.parentElement.title = `تم استكشاف ${exploredIds.size} من أصل ${loveQuotes.length} رسالة`;
+        }
+
+        function markExplored(item) {
+            if (!item || exploredIds.has(item.id)) return;
+            exploredIds.add(item.id);
+            writeStorage('raghad_pro_explored', JSON.stringify([...exploredIds]));
+            updateExploredUI();
+        }
+
+        function applyBodyClasses() {
+            themes.forEach(t => {
+                if (t.className) document.body.classList.remove(t.className);
+            });
+            const activeThemeClass = themes[currentThemeIdx].className;
+            if (activeThemeClass) document.body.classList.add(activeThemeClass);
+
+            document.body.classList.remove('font-size-sm', 'font-size-md', 'font-size-lg');
+            document.body.classList.add(currentFontClass);
+            themeLabel.textContent = themes[currentThemeIdx].label;
+        }
+
+        function syncFontButtons() {
+            document.querySelectorAll('.font-size-btn').forEach(btn => {
+                const active = btn.dataset.font === currentFontClass;
+                btn.classList.toggle('active-pill', active);
+                btn.classList.toggle('font-bold', active);
+                btn.classList.toggle('text-white/70', !active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+        }
+
+        function updateMoodCounts() {
+            const missingCount = loveQuotes.filter(q => q.mood === 'missing').length;
+            const calmCount = loveQuotes.filter(q => q.mood === 'calm').length;
+            const promiseCount = loveQuotes.filter(q => q.mood === 'promise').length;
+
+            moodAllBtn.textContent = `الكل (${loveQuotes.length})`;
+            moodMissingBtn.textContent = `شوق وغزل (${missingCount})`;
+            moodCalmBtn.textContent = `سكينة وأمان (${calmCount})`;
+            moodPromiseBtn.textContent = `وعود ووفاء (${promiseCount})`;
+        }
+
+        function syncMoodButtons() {
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.toggle('active-pill', btn.dataset.mood === currentMood);
+            });
+        }
+
+        function rebuildFilteredQuotes(restoreLastId = false) {
+            filteredQuotes = currentMood === 'all'
+                ? [...loveQuotes]
+                : loveQuotes.filter(q => q.mood === currentMood);
+
+            if (filteredQuotes.length === 0) filteredQuotes = [...loveQuotes];
+
+            currentIndex = 0;
+            if (restoreLastId) {
+                const lastId = readStorageString('raghad_pro_last_id', '');
+                const foundIdx = filteredQuotes.findIndex(q => q.id === lastId);
+                if (foundIdx >= 0) currentIndex = foundIdx;
+            }
+            writeStorage('raghad_pro_last_id', filteredQuotes[currentIndex].id);
+        }
+
+        function updateSecretUI() {
+            const unlocked = secretClicks >= SECRET_REQUIRED_CLICKS;
+            secretLockIcon.className = unlocked
+                ? 'fa-solid fa-lock-open text-[var(--accent-color)]'
+                : 'fa-solid fa-lock text-[var(--accent-color)]';
+            secretProgressBadge.textContent = unlocked ? 'مفتوحة' : `${secretClicks}/${SECRET_REQUIRED_CLICKS}`;
+        }
+
+        function pauseAutoPlay(notify = false) {
+            if (!autoPlayInterval) return;
+            clearInterval(autoPlayInterval);
+            clearInterval(progressInterval);
+            autoPlayInterval = null;
+            progressInterval = null;
+            autoBtn.classList.remove('active-auto', 'active-pill');
+            autoIcon.className = 'fa-solid fa-play';
+            autoLabel.textContent = 'تلقائي';
+            autoProgressContainer.classList.add('opacity-0');
+            autoProgressBar.style.width = '0%';
+            if (notify) showToast('تم إيقاف التشغيل التلقائي مؤقتاً');
+        }
+
+        function disarmResetConfirm() {
+            resetArmed = false;
+            if (resetConfirmTimer) {
+                clearTimeout(resetConfirmTimer);
+                resetConfirmTimer = null;
+            }
+            resetProgressBtn.classList.remove('confirm-armed');
+            resetProgressLabel.textContent = 'إعادة ضبط';
+        }
+
+        function openSecretModal() {
+            pauseAutoPlay(true);
+            updateWhatsAppLinks();
+            secretModal.classList.remove('hidden');
+            secretModal.classList.add('flex');
+        }
+
+        function closeWelcome() {
+            if (isWelcomeClosed) return;
+            isWelcomeClosed = true;
+            playGentleChime(659.25);
+            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                welcomeOverlay.classList.add('hidden');
+                welcomeOverlay.style.display = 'none';
+            }, 450);
+        }
+        enterGiftBtn.addEventListener('click', closeWelcome);
+        skipWelcomeBtn.addEventListener('click', closeWelcome);
+
+        function updateFavUI() {
+            favCountBadge.textContent = favorites.length;
+            const current = filteredQuotes[currentIndex];
+            if (current && favorites.includes(current.id)) {
+                favIcon.className = 'fa-solid fa-bookmark text-[var(--accent-color)]';
+            } else {
+                favIcon.className = 'fa-regular fa-bookmark';
+            }
+        }
+
+        function renderQuote(index, animate = true) {
+            const item = filteredQuotes[index];
+            if (!item) return;
+            writeStorage('raghad_pro_last_id', item.id);
+            markExplored(item);
+
+            if (quoteAnimTimer) {
+                clearTimeout(quoteAnimTimer);
+                quoteAnimTimer = null;
+            }
+
+            const applyContent = () => {
+                quoteDisplay.textContent = item.text;
+                quoteCounter.textContent = `${index + 1} / ${filteredQuotes.length}`;
+                moodBadgeLabel.textContent = item.catLabel;
+                moodBadgeIcon.className = `fa-solid ${item.icon}`;
+                updateFavUI();
+                updateWhatsAppLinks();
+            };
+
+            if (!animate) {
+                applyContent();
+                quoteDisplay.classList.remove('quote-exit');
+                quoteDisplay.classList.add('quote-enter');
+                return;
+            }
+
+            quoteDisplay.classList.remove('quote-enter');
+            quoteDisplay.classList.add('quote-exit');
+
+            quoteAnimTimer = setTimeout(() => {
+                applyContent();
+                quoteDisplay.classList.remove('quote-exit');
+                quoteDisplay.classList.add('quote-enter');
+                quoteAnimTimer = null;
+            }, 260);
+        }
+
+        function showToast(msg) {
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toastTimer = null;
+            }, 2200);
+        }
+
+        async function copyText(text, successMsg) {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast(successMsg);
+                    return;
+                } catch {}
+            }
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch {
+                showToast('تم تجهيز العبارة للنسخ');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function createHeartSparks(x, y, count = 14) {
+            const symbols = ['♥', '❤', '✦', '❀'];
+            const colors = ['#f4a8b8', '#ffc2d1', '#f3d5a5', '#ff758f'];
+            for (let i = 0; i < count; i++) {
+                const spark = document.createElement('span');
+                spark.className = 'spark-heart';
+                spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                spark.style.color = colors[Math.floor(Math.random() * colors.length)];
+                spark.style.left = `${x}px`;
+                spark.style.top = `${y}px`;
+                spark.style.fontSize = `${12 + Math.random() * 14}px`;
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 45 + Math.random() * 110;
+                spark.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                spark.style.setProperty('--ty', `${Math.sin(angle) * distance - 40}px`);
+                spark.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+                const dur = 0.7 + Math.random() * 0.6;
+                spark.style.setProperty('--duration', `${dur}s`);
+                spark.style.setProperty('--scale', `${0.8 + Math.random() * 0.7}`);
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), dur * 1000);
+            }
+        }
+
+        function incrementTapCounter() {
+            tapCount++;
+            tapCounterEl.textContent = tapCount;
+            writeStorage('raghad_pro_tap_count', String(tapCount));
+
+            if (secretClicks < SECRET_REQUIRED_CLICKS) {
+                secretClicks++;
+                writeStorage('raghad_pro_secret_clicks', String(secretClicks));
+                updateSecretUI();
+                if (secretClicks === SECRET_REQUIRED_CLICKS) {
+                    showToast('تم فتح الرسالة السرية');
+                }
+            }
+        }
+
+        soundBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            writeStorage('raghad_pro_sound', soundEnabled ? '1' : '0');
+            syncSoundUI();
+            if (soundEnabled) playGentleChime(587.33);
+            showToast(soundEnabled ? 'تم تفعيل النغمة الهادئة' : 'تم كتم الصوت');
+        });
+
+        document.querySelectorAll('.mood-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentMood = btn.dataset.mood;
+                writeStorage('raghad_pro_mood', currentMood);
+                syncMoodButtons();
+                rebuildFilteredQuotes(false);
+                renderQuote(currentIndex, true);
+                if (autoPlayInterval) resetAutoProgress();
+            });
+        });
+
+        document.querySelectorAll('.font-size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFontClass = btn.dataset.font;
+                writeStorage('raghad_pro_font', currentFontClass);
+                applyBodyClasses();
+                syncFontButtons();
+            });
+        });
+
+        function goNext(e) {
+            currentIndex = (currentIndex + 1) % filteredQuotes.length;
+            renderQuote(currentIndex);
+            incrementTapCounter();
+            playGentleChime(523.25);
+            const rect = nextBtn.getBoundingClientRect();
+            createHeartSparks(e?.clientX || rect.left + rect.width / 2, e?.clientY || rect.top + rect.height / 2, 16);
+            if (autoPlayInterval) resetAutoProgress();
+        }
+
+        function goPrev() {
+            currentIndex = (currentIndex - 1 + filteredQuotes.length) % filteredQuotes.length;
+            renderQuote(currentIndex);
+            playGentleChime(493.88);
+            if (autoPlayInterval) resetAutoProgress();
+        }
+
+        nextBtn.addEventListener('click', goNext);
+        prevBtn.addEventListener('click', goPrev);
+
+        randomBtn.addEventListener('click', () => {
+            let newIdx = currentIndex;
+            if (filteredQuotes.length > 1) {
+                while (newIdx === currentIndex) {
+                    newIdx = Math.floor(Math.random() * filteredQuotes.length);
+                }
+            }
+            currentIndex = newIdx;
+            renderQuote(currentIndex);
+            incrementTapCounter();
+            playGentleChime(659.25);
+            const rect = randomBtn.getBoundingClientRect();
+            createHeartSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 15);
+            if (autoPlayInterval) resetAutoProgress();
+        });
+
+        favBtn.addEventListener('click', () => {
+            const current = filteredQuotes[currentIndex];
+            if (!current) return;
+            const idx = favorites.indexOf(current.id);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast('تمت إزالة الرسالة من المفضلة');
+            } else {
+                favorites.push(current.id);
+                showToast('تم حفظ الرسالة في المفضلة');
+                const rect = favBtn.getBoundingClientRect();
+                createHeartSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+            }
+            writeStorage('raghad_pro_favorites', JSON.stringify(favorites));
+            updateFavUI();
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const current = filteredQuotes[currentIndex];
+            copyText(`${current.text}\n— إلى رغد ♥`, 'تم نسخ العبارة لقلبكِ يا رغد');
+        });
+
+        shareQuoteBtn.addEventListener('click', async () => {
+            const current = filteredQuotes[currentIndex];
+            if (!current) return;
+            const payload = `${current.text}\n— إلى رغد ♥`;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: 'رسالة إلى رغد', text: payload });
+                    return;
+                } catch {}
+            }
+            copyText(payload, 'تم نسخ العبارة للمشاركة');
+        });
+
+        copyDailyBtn.addEventListener('click', () => {
+            copyText(`${dailyQuoteEl.textContent}\n— رسالة اليوم إلى رغد ♥`, 'تم نسخ رسالة اليوم');
+        });
+
+        headerNameTrigger.addEventListener('click', () => {
+            secretClicks = SECRET_REQUIRED_CLICKS;
+            writeStorage('raghad_pro_secret_clicks', String(secretClicks));
+            updateSecretUI();
+            openSecretModal();
+        });
+
+        openSecretBtn.addEventListener('click', () => {
+            if (secretClicks >= SECRET_REQUIRED_CLICKS) {
+                openSecretModal();
+            } else {
+                showToast(`اضغطي على «اقرئي رسالتي التالية» ${SECRET_REQUIRED_CLICKS - secretClicks} مرات لفتح الرسالة السرية`);
+            }
+        });
+
+        closeSecretBtn.addEventListener('click', () => {
+            secretModal.classList.add('hidden');
+            secretModal.classList.remove('flex');
+        });
+
+        secretModal.addEventListener('click', (e) => {
+            if (e.target === secretModal) {
+                secretModal.classList.add('hidden');
+                secretModal.classList.remove('flex');
+            }
+        });
+
+        copySecretBtn.addEventListener('click', () => {
+            copyText('يا رغد، مهما تغيرت الأيام وتبدلت الوجوه، تبقين أنتِ السكن الذي أعود إليه والوعد الذي أتمسك به بكل قلبي. وجودكِ في حياتي هو أجمل نعمة.\n— إلى رغد ♥', 'تم نسخ الرسالة السرية');
+        });
+
+        function resetAutoProgress() {
+            let elapsed = 0;
+            autoProgressBar.style.width = '0%';
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                elapsed += 100;
+                autoProgressBar.style.width = `${Math.min((elapsed / AUTO_DURATION) * 100, 100)}%`;
+            }, 100);
+
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % filteredQuotes.length;
+                renderQuote(currentIndex);
+                elapsed = 0;
+                autoProgressBar.style.width = '0%';
+            }, AUTO_DURATION);
+        }
+
+        autoBtn.addEventListener('click', () => {
+            if (autoPlayInterval) {
+                pauseAutoPlay(false);
+            } else {
+                autoBtn.classList.add('active-auto', 'active-pill');
+                autoIcon.className = 'fa-solid fa-pause';
+                autoLabel.textContent = 'إيقاف';
+                autoProgressContainer.classList.remove('opacity-0');
+                resetAutoProgress();
+            }
+        });
+
+        themeBtn.addEventListener('click', () => {
+            currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+            writeStorage('raghad_pro_theme', themes[currentThemeIdx].id);
+            applyBodyClasses();
+        });
+
+        function renderFavoritesModal() {
+            favsList.textContent = '';
+            if (favorites.length === 0) {
+                const emptyBox = document.createElement('div');
+                emptyBox.className = 'text-center py-10 text-white/50';
+                const icon = document.createElement('i');
+                icon.className = 'fa-regular fa-bookmark text-3xl mb-2 block opacity-50';
+                const msg = document.createElement('p');
+                msg.className = 'text-sm';
+                msg.textContent = 'لم تقومي بحفظ أي رسالة بعد.';
+                emptyBox.append(icon, msg);
+                favsList.appendChild(emptyBox);
+                return;
+            }
+
+            favorites.forEach(id => {
+                const item = loveQuotes.find(q => q.id === id);
+                if (!item) return;
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-2';
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center justify-between text-[11px] text-[var(--accent-color)]';
+
+                const labelSpan = document.createElement('span');
+                const labelIcon = document.createElement('i');
+                labelIcon.className = `fa-solid ${item.icon} ml-1`;
+                labelSpan.append(labelIcon, document.createTextNode(item.catLabel));
+
+                const actionsBox = document.createElement('div');
+                actionsBox.className = 'flex items-center gap-3';
+
+                const openBtn = document.createElement('button');
+                openBtn.type = 'button';
+                openBtn.className = 'text-[var(--accent-color)] hover:underline transition cursor-pointer';
+                openBtn.textContent = 'فتح في البطاقة';
+                openBtn.addEventListener('click', () => {
+                    currentMood = 'all';
+                    writeStorage('raghad_pro_mood', 'all');
+                    syncMoodButtons();
+                    rebuildFilteredQuotes(false);
+                    const targetIdx = filteredQuotes.findIndex(q => q.id === item.id);
+                    currentIndex = targetIdx >= 0 ? targetIdx : 0;
+                    renderQuote(currentIndex, true);
+                    disarmResetConfirm();
+                    favsModal.classList.add('hidden');
+                    favsModal.classList.remove('flex');
+                    showToast('تم فتح الرسالة في البطاقة');
+                });
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'text-white/50 hover:text-red-300 transition cursor-pointer';
+                removeBtn.setAttribute('aria-label', 'حذف من المفضلة');
+                const trashIcon = document.createElement('i');
+                trashIcon.className = 'fa-solid fa-trash-can';
+                removeBtn.appendChild(trashIcon);
+                removeBtn.addEventListener('click', () => {
+                    favorites = favorites.filter(f => f !== item.id);
+                    writeStorage('raghad_pro_favorites', JSON.stringify(favorites));
+                    updateFavUI();
+                    renderFavoritesModal();
+                });
+
+                actionsBox.append(openBtn, removeBtn);
+                topRow.append(labelSpan, actionsBox);
+
+                const quoteP = document.createElement('p');
+                quoteP.className = 'font-amiri text-lg text-white/95 leading-relaxed no-clip-text';
+                quoteP.textContent = item.text;
+
+                card.append(topRow, quoteP);
+                favsList.appendChild(card);
+            });
+        }
+
+        resetProgressBtn.addEventListener('click', () => {
+            if (!resetArmed) {
+                resetArmed = true;
+                resetProgressBtn.classList.add('confirm-armed');
+                resetProgressLabel.textContent = 'تأكيد الضبط؟';
+                showToast('اضغطي «تأكيد الضبط؟» خلال 4 ثوانٍ لتصفير العدادات');
+                resetConfirmTimer = setTimeout(disarmResetConfirm, 4000);
+                return;
+            }
+
+            disarmResetConfirm();
+            tapCount = 0;
+            secretClicks = 0;
+            exploredIds.clear();
+            currentMood = 'all';
+            currentIndex = 0;
+
+            writeStorage('raghad_pro_tap_count', '0');
+            writeStorage('raghad_pro_secret_clicks', '0');
+            writeStorage('raghad_pro_explored', '[]');
+            writeStorage('raghad_pro_mood', 'all');
+            writeStorage('raghad_pro_last_id', loveQuotes[0].id);
+
+            tapCounterEl.textContent = '0';
+            updateExploredUI();
+            updateSecretUI();
+            syncMoodButtons();
+            rebuildFilteredQuotes(false);
+            renderQuote(0, true);
+            showToast('تمت إعادة ضبط التقدم بنجاح');
+        });
+
+        exportFavsBtn.addEventListener('click', () => {
+            if (favorites.length === 0) {
+                showToast('لا توجد رسائل محفوظة للتصدير');
+                return;
+            }
+            const lines = favorites.map((id, i) => {
+                const item = loveQuotes.find(q => q.id === id);
+                return item ? `${i + 1}. [${item.catLabel}] ${item.text}` : '';
+            }).filter(Boolean);
+            copyText(`رسائل رغد المحفوظة ♥\n\n${lines.join('\n\n')}`, 'تم نسخ جميع المفضلة للتصدير');
+        });
+
+        openFavsBtn.addEventListener('click', () => {
+            pauseAutoPlay(true);
+            disarmResetConfirm();
+            renderFavoritesModal();
+            favsModal.classList.remove('hidden');
+            favsModal.classList.add('flex');
+        });
+        closeFavsBtn.addEventListener('click', () => {
+            disarmResetConfirm();
+            favsModal.classList.add('hidden');
+            favsModal.classList.remove('flex');
+        });
+        favsModal.addEventListener('click', (e) => {
+            if (e.target === favsModal) {
+                disarmResetConfirm();
+                favsModal.classList.add('hidden');
+                favsModal.classList.remove('flex');
+            }
+        });
+
+        function syncGiftNotePreview() {
+            const note = giftNoteInput.value.trim();
+            giftNotePrint.textContent = note;
+            giftNotePrint.classList.toggle('hidden', !note);
+            updateWhatsAppLinks();
+        }
+        giftNoteInput.addEventListener('input', syncGiftNotePreview);
+
+        openGiftBtn.addEventListener('click', () => {
+            pauseAutoPlay(true);
+            const current = filteredQuotes[currentIndex];
+            giftQuoteText.textContent = current.text;
+            giftDate.textContent = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            syncGiftNotePreview();
+            giftModal.classList.remove('hidden');
+            giftModal.classList.add('flex');
+        });
+        closeGiftBtn.addEventListener('click', () => {
+            giftModal.classList.add('hidden');
+            giftModal.classList.remove('flex');
+        });
+        giftModal.addEventListener('click', (e) => {
+            if (e.target === giftModal) {
+                giftModal.classList.add('hidden');
+                giftModal.classList.remove('flex');
+            }
+        });
+        printGiftBtn.addEventListener('click', () => {
+            syncGiftNotePreview();
+            window.print();
+        });
+        copyGiftBtn.addEventListener('click', () => {
+            const note = giftNoteInput.value.trim();
+            const text = [
+                'بطاقة إهداء خاصة — إلى رغد ♥',
+                giftDate.textContent,
+                '',
+                giftQuoteText.textContent,
+                note ? `\nملاحظة: ${note}` : ''
+            ].join('\n');
+            copyText(text, 'تم نسخ نص بطاقة الإهداء');
+        });
+        shareGiftBtn.addEventListener('click', async () => {
+            const note = giftNoteInput.value.trim();
+            const payload = `رغد — سكن القلب ♥\n\n${giftQuoteText.textContent}${note ? `\n\n${note}` : ''}`;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: 'إهداء إلى رغد', text: payload });
+                    return;
+                } catch {}
+            }
+            copyText(payload, 'تم نسخ الإهداء للمشاركة');
+        });
+
+        /* دعم السحب باللمس للموبايل */
+        let touchStartX = 0;
+        quoteCard.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+
+        quoteCard.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 65) {
+                if (dx < 0) goNext();
+                else goPrev();
+            }
+        }, { passive: true });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (resetArmed) {
+                    disarmResetConfirm();
+                    return;
+                }
+                favsModal.classList.add('hidden');
+                favsModal.classList.remove('flex');
+                giftModal.classList.add('hidden');
+                giftModal.classList.remove('flex');
+                secretModal.classList.add('hidden');
+                secretModal.classList.remove('flex');
+                closeWelcome();
+                return;
+            }
+            const activeTag = document.activeElement?.tagName;
+            if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+            const isModalOpen = !favsModal.classList.contains('hidden') || !giftModal.classList.contains('hidden') || !secretModal.classList.contains('hidden') || !isWelcomeClosed;
+            if (isModalOpen) return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                goNext();
+            } else if (e.key === 'ArrowLeft') {
+                goNext();
+            } else if (e.key === 'ArrowRight') {
+                goPrev();
+            }
+        });
+
+        /* =========================================================
+           3. خلفية الكانفاس: نجوم متلألئة + بتلات ورد وقلوب خفيفة تتساقط
+           ========================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const stars = [];
+        const petals = [];
+        const STAR_COUNT = 85;
+        const PETAL_COUNT = 22;
+        let bgRafId = null;
+
+        function initParticles() {
+            stars.length = 0;
+            petals.length = 0;
+
+            for (let i = 0; i < STAR_COUNT; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.4 + 0.3,
+                    alpha: Math.random(),
+                    speed: 0.005 + Math.random() * 0.015,
+                    dir: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+
+            for (let i = 0; i < PETAL_COUNT; i++) {
+                petals.push(createPetal(true));
+            }
+        }
+
+        function createPetal(randomY = false) {
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height : -20,
+                size: 5 + Math.random() * 8,
+                speedY: 0.35 + Math.random() * 0.65,
+                speedX: (Math.random() - 0.5) * 0.4,
+                sway: Math.random() * Math.PI * 2,
+                swaySpeed: 0.01 + Math.random() * 0.02,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.02,
+                opacity: 0.25 + Math.random() * 0.4,
+                isHeart: Math.random() > 0.65
+            };
+        }
+
+        function drawHeart(x, y, size) {
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(x, y + topCurveHeight);
+            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.6, x, y + size);
+            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.6, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function drawPetalShape(x, y, size) {
+            ctx.beginPath();
+            ctx.ellipse(x, y, size * 0.6, size, 0, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function animateBackground() {
+            if (!isTabVisible) {
+                bgRafId = null;
+                return;
+            }
+            ctx.clearRect(0, 0, width, height);
+
+            for (const s of stars) {
+                s.alpha += s.speed * s.dir;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 240, 245, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            const rootStyle = getComputedStyle(document.body);
+            const petalBaseColor = rootStyle.getPropertyValue('--petal-color').trim() || 'rgba(226, 114, 138, 0.55)';
+
+            for (let i = 0; i < petals.length; i++) {
+                const p = petals[i];
+                p.y += p.speedY;
+                p.sway += p.swaySpeed;
+                p.x += p.speedX + Math.sin(p.sway) * 0.45;
+                p.angle += p.spin;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.globalAlpha = p.opacity;
+                ctx.fillStyle = petalBaseColor;
+
+                if (p.isHeart) {
+                    drawHeart(0, -p.size / 2, p.size * 1.15);
+                } else {
+                    drawPetalShape(0, 0, p.size);
+                }
+                ctx.restore();
+
+                if (p.y > height + 25 || p.x < -30 || p.x > width + 30) {
+                    petals[i] = createPetal(false);
+                }
+            }
+
+            bgRafId = requestAnimationFrame(animateBackground);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            isTabVisible = !document.hidden;
+            if (isTabVisible && !bgRafId) {
+                bgRafId = requestAnimationFrame(animateBackground);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyBodyClasses();
+            syncFontButtons();
+            updateMoodCounts();
+            syncMoodButtons();
+            syncSoundUI();
+            updateSecretUI();
+            updateExploredUI();
+            tapCounterEl.textContent = tapCount;
+            const now = new Date();
+            const startOfYear = new Date(now.getFullYear(), 0, 0);
+            const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+            dailyQuoteEl.textContent = loveQuotes[dayOfYear % loveQuotes.length].text;
+            rebuildFilteredQuotes(true);
+            renderQuote(currentIndex, false);
+            initParticles();
+            bgRafId = requestAnimationFrame(animateBackground);
+        });
+    </script>
+</body>
+</html>
